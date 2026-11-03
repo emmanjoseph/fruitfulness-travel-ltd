@@ -1,0 +1,93 @@
+import { Suspense } from "react";
+import { listTours, listTags } from "@/lib/tours";
+import PageHero from "@/components/pages-hero";
+import {TourCard} from "@/components/ui/tour-card";
+import SortByTags from "@/components/ui/sort-by-tags";
+import {SortSelect} from "@/components/ui/sort-select";
+import LineTextReveal from "@/components/line-text-reveal";
+import FaqSection from "@/components/sections/faq-section";
+
+type Props = {
+    searchParams: Promise<{ type?: string; sort?: string; tags?: string }>;
+};
+
+async function Filters() {
+    const tags = await listTags();
+    return <SortByTags tags={tags} />;
+}
+
+async function Results({ searchParams }: Props) {
+    const { type, sort, tags } = await searchParams;
+    const tours = await listTours({
+        type,
+        sort,
+        tags: tags?.split(",").filter(Boolean),
+    });
+
+    if (!tours.length) {
+        return <p className="py-12 text-muted-foreground">No tours match those filters.</p>;
+    }
+
+    return (
+        <div className="grid gap-7 md:grid-cols-3 lg:grid-cols-4">
+            {tours.map((t) => (
+                <TourCard key={t.$id} tour={t} />
+            ))}
+        </div>
+    );
+}
+
+const Page = ({ searchParams }: Props) => {
+
+
+
+    return (
+        <div>
+            <div className="relative">
+                <PageHero
+                    title="Explore Tours"
+                    image="https://images.unsplash.com/photo-1658823201653-75f1ff511d02?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                    statement="Safaris, beaches, mountains and cultural journeys across East Africa."
+                    meta={["© 2026", "14 Tours available", "East Africa"]}
+                    items={[
+                        { title: "Local guides", text: "Journeys led by people who grew up on the land you're exploring." },
+                        { title: "Built around you", text: "Your pace, your style, your budget, with no cookie-cutter itineraries." },
+                        { title: "Small groups", text: "More time with the wildlife and the culture, less time in a queue." },
+                    ]}
+                />
+
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black via-transparent  " />
+
+            </div>
+
+
+            <div className="container mx-auto px-2 py-20">
+                <Suspense>
+                    <div className="flex flex-col gap-4 pb-10 scroll-fade-b">
+                       <LineTextReveal text={'Small-group tours and tailor-made trips'} className={'text-4xl font-bold max-w-sm'}/>
+                        <p className={'text-neutral-800 max-w-lg'}>Fourteen journeys, three countries. Filter by destination or style, or search by name. Every trip can also run privately on your dates.</p>
+
+                        <div className="flex items-center justify-between">
+                            <Suspense>
+                                <Filters />
+                            </Suspense>
+                            <Suspense>
+                                <SortSelect />
+                            </Suspense>
+
+                        </div>
+
+                    </div>
+
+                </Suspense>
+                <Suspense fallback={<p>Loading tours…</p>}>
+                    <Results searchParams={searchParams} />
+                </Suspense>
+            </div>
+
+            <FaqSection/>
+
+        </div>
+    )
+}
+export default Page
