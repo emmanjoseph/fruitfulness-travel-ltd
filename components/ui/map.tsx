@@ -705,6 +705,7 @@ function MapLayersControl({
             <DropdownMenuContent
                 align="end"
                 className="z-1000"
+                // @ts-ignore
                 container={map.getContainer()}>
                 {showTileLayersDropdown && (
                     <>

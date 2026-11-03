@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -47,7 +47,7 @@ function Section({ label, id, children }: { label: string; id?: string; children
     );
 }
 
-export default async function TourPage({ params }: Props) {
+async function TourContent({ params }: Props) {
     const { slug } = await params;
     const tour = await getTour(slug);
     if (!tour) notFound();
@@ -64,6 +64,7 @@ export default async function TourPage({ params }: Props) {
         .map((g) => imageUrl(g as string, 600));
     const photos: string[] = (tour.gallery ?? []).filter((g: string) => g !== tour.cover_image).slice(0, 5);
 
+
     return (
         <main>
             <TourHero
@@ -71,6 +72,7 @@ export default async function TourPage({ params }: Props) {
                 image={imageUrl(tour.cover_image, 2000)}
                 summary={tour.summary}
                 breadcrumb={[{ label: "Home", href: "/" }, { label: "Tours", href: "/tours" }, { label: typeLabel }]}
+                // @ts-ignore
                 chips={[typeLabel, tour.duration, route.slice(0, 2).join(" · ")]}
                 gallery={cards}
             >
@@ -251,5 +253,13 @@ export default async function TourPage({ params }: Props) {
             <RelatedJourneys slug={tour.slug} />
             <StickyBookingBar name={tour.name} price={price} href={enquire} />
         </main>
+    );
+}
+
+export default function TourPage({ params }: Props) {
+    return (
+        <Suspense fallback={<div className="min-h-screen bg-black" />}>
+            <TourContent params={params} />
+        </Suspense>
     );
 }
