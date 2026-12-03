@@ -13,6 +13,16 @@ export type Trip = {
     notes: string
 }
 
+export const trips: Trip[] = [
+    { id: "t1", client: "Thompson Carter", destination: "Maasai Mara", start: "2026-11-28", end: "2026-12-02", guests: 4, pickup: "07:00 · Wilson Airport", status: "confirmed", guide: "Joseph K.", vehicle: "Land Cruiser KDB 214X", notes: "Vegetarian meals. Celebrating an anniversary." },
+    { id: "t2", client: "Harris Reynolds", destination: "Amboseli", start: "2026-12-01", end: "2026-12-04", guests: 2, pickup: "06:30 · Nairobi CBD", status: "confirmed", guide: "Peter M.", vehicle: "Land Cruiser KCY 880L", notes: "Photography focus, early game drives." },
+    { id: "t3", client: "Laura Mitchell", destination: "Tsavo East & West", start: "2026-12-05", end: "2026-12-08", guests: 6, pickup: "08:00 · Westlands", status: "pending", guide: "Unassigned", vehicle: "Unassigned", notes: "Awaiting deposit." },
+    { id: "t4", client: "David Ortiz", destination: "Lake Nakuru", start: "2026-12-06", end: "2026-12-07", guests: 3, pickup: "07:30 · Karen", status: "confirmed", guide: "Joseph K.", vehicle: "Land Cruiser KDB 214X", notes: "Family with two kids." },
+    { id: "t5", client: "Maria Mayfield", destination: "Diani Beach", start: "2026-12-12", end: "2026-12-16", guests: 2, pickup: "JKIA arrivals", status: "inquiry", guide: "Unassigned", vehicle: "Unassigned", notes: "Wants a quote with flights." },
+]
+
+
+
 export type Blog = {
     id: string;
     title: string;
