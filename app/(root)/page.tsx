@@ -4,8 +4,9 @@ import TourTypes from "@/components/sections/tour-types";
 import Testimonials from "@/components/testimonials";
 import Cta from "@/components/sections/cta";
 import FaqSection from "@/components/sections/faq-section";
-import ContactCta from "@/components/sections/contact-cta";
+import ContactCta from "@/components/sections/partners";
 import TravelHighlights from "@/components/sections/highlights";
+import Partners from "@/components/sections/partners";
 
 export default function Home() {
   return (
@@ -14,10 +15,10 @@ export default function Home() {
         <TravelHighlights/>
         <DestinationsSection/>
         <TourTypes/>
-        <Cta/>
         <FaqSection/>
+        <Partners/>
         <Testimonials/>
-        <ContactCta/>
+        <Cta/>
     </div>
   );
 }

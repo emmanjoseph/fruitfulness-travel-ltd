@@ -6,6 +6,7 @@ import { getTour, listTours } from "@/lib/tours";
 import { imageUrl } from "@/lib/images";
 import PageHero from "@/components/pages-hero";
 import EnquiryForm from "@/components/enquiry-form";
+import {display, mono, sans, serif} from "@/lib/fonts";
 
 export const metadata: Metadata = {
     title: "Enquire",
@@ -43,54 +44,92 @@ async function EnquireContent({ searchParams }: Props) {
                     }
                     items={[
                         { title: "Local guides", text: "Journeys led by people who grew up on the land you're exploring." },
-                        { title: "Built around you", text: "Your pace, your style, your budget, with no cookie-cutter itineraries." },
+                        { title: "Built around you", text: "Your pace, your style, your budget, with no cookie-cutter tours." },
                         { title: "Small groups", text: "More time with the wildlife and the culture, less time in a queue." },
                     ]}
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black via-transparent  " />
             </div>
 
-            <div className="bg-black py-26 text-white">
-                <div className="max-w-6xl mx-auto grid gap-12 px-2 lg:grid-cols-[1fr_1.4fr]">
-                    <aside className="space-y-8">
-                        {selected && (
-                            <Link href={`/tours/${selected.slug}`} className="group block overflow-hidden rounded-[32px] bg-white/5">
-                                <div className="relative aspect-[4/3] overflow-hidden">
-                                    <Image
-                                        src={imageUrl(selected.cover_image, 900)}
-                                        alt={selected.name}
-                                        fill
-                                        sizes="(min-width: 1024px) 33vw, 100vw"
-                                        className="object-cover transition duration-500 group-hover:scale-105"
-                                    />
-                                </div>
-                                <div className="space-y-2 p-6">
-                                    <p className="text-xs uppercase text-white/60">Your selection</p>
-                                    <h2 className="text-2xl font-semibold tracking-tight">{selected.name}</h2>
-                                    <p className="line-clamp-2 text-sm text-white/70">{selected.summary}</p>
-                                    <p className="flex items-center justify-between pt-2 text-sm">
-                                        <span className="text-white/70">{selected.duration}</span>
-                                        <span className="font-semibold">From {usd.format(selected.price)} pp</span>
+            <div
+                className={`${display.variable} ${serif.variable} ${sans.variable} ${mono.variable} bg-[#0d0d0b] text-[#efece4]`}
+            >
+                <div className="mx-auto flex max-w-[1440px] flex-col gap-7 px-5 py-16 min-[810px]:gap-10 min-[810px]:px-8 min-[810px]:py-[90px] min-[1440px]:gap-14 min-[1440px]:px-10 min-[1440px]:py-[120px]">
+                    <p className="font-[family-name:var(--font-mono)] text-xs font-medium uppercase leading-[1.4] tracking-[0.04em] text-[#efece4]/60">
+                        (01) — Enquire
+                    </p>
+
+                    <div className="grid gap-12 min-[810px]:grid-cols-[5fr_7fr] min-[810px]:gap-8 min-[1440px]:gap-24">
+                        <aside className="flex flex-col gap-12 min-[810px]:sticky min-[810px]:top-24 min-[810px]:self-start">
+                            {selected && (
+                                <Link href={`/tours/${selected.slug}`} className="group flex flex-col gap-3.5">
+                                    <p className="font-[family-name:var(--font-mono)] text-xs font-medium uppercase leading-[1.4] tracking-[0.04em] text-[#ff3d17]">
+                                        Your selection
                                     </p>
-                                </div>
-                            </Link>
-                        )}
 
-                        {/* edit this copy to match how you actually work */}
-                        <div className="space-y-4">
-                            <h3 className="text-[15px] font-bold uppercase text-white/60">[ What happens next ]</h3>
-                            <ol className="space-y-3 text-sm text-white/80">
-                                <li>1. You tell us your dates and group size.</li>
-                                <li>2. We reply with a tailored quote and itinerary.</li>
-                                <li>3. We adjust it with you until it feels right.</li>
-                            </ol>
+                                    <div className="relative aspect-[4/3] overflow-hidden rounded-[4px]">
+                                        <Image
+                                            src={imageUrl(selected.cover_image, 900)}
+                                            alt={selected.name}
+                                            fill
+                                            sizes="(min-width: 1024px) 33vw, 100vw"
+                                            className="object-cover transition duration-500 group-hover:scale-105"
+                                        />
+                                    </div>
+
+                                    <div className="flex items-baseline justify-between gap-4">
+                                        <h2 className="font-[family-name:var(--font-serif)] text-[30px] leading-[1.05] tracking-[-0.01em]">
+                                            {selected.name}
+                                        </h2>
+                                        <span className="shrink-0 font-[family-name:var(--font-mono)] text-xs font-medium uppercase leading-[1.4] tracking-[0.04em] text-[#efece4]/60">
+                                {selected.duration}
+                            </span>
+                                    </div>
+
+                                    <p className="line-clamp-2 max-w-[44ch] font-[family-name:var(--font-sans)] text-[17px] leading-[1.5] text-[#efece4]/70">
+                                        {selected.summary}
+                                    </p>
+
+                                    <p className="font-[family-name:var(--font-sans)] text-base font-medium tracking-[-0.01em]">
+                                        From {usd.format(selected.price)} pp
+                                    </p>
+                                </Link>
+                            )}
+
+                            {/* edit this copy to match how you actually work */}
+                            <div className="flex flex-col gap-4">
+                                <h3 className="font-[family-name:var(--font-mono)] text-xs font-medium uppercase leading-[1.4] tracking-[0.04em] text-[#efece4]/60">
+                                    What happens next
+                                </h3>
+                                <ol className="border-b border-[#efece4]/15">
+                                    {[
+                                        "You tell us your dates and group size.",
+                                        "We reply with a tailored quote and itinerary.",
+                                        "We adjust it with you until it feels right.",
+                                    ].map((step, i) => (
+                                        <li
+                                            key={step}
+                                            className="flex items-baseline gap-4 border-t border-[#efece4]/15 py-4"
+                                        >
+                                <span className="w-6 shrink-0 font-[family-name:var(--font-mono)] text-xs font-medium tracking-[0.04em] text-[#ff3d17]">
+                                    {String(i + 1).padStart(2, "0")}
+                                </span>
+                                            <span className="font-[family-name:var(--font-sans)] text-[17px] leading-[1.4] text-[#efece4]/85">
+                                    {step}
+                                </span>
+                                        </li>
+                                    ))}
+                                </ol>
+                            </div>
+                        </aside>
+
+                        <div className="rounded-[4px] bg-[#22211e] p-5 min-[810px]:p-8 min-[1440px]:p-12">
+                            <EnquiryForm
+                                tours={all.tours.map((t) => ({ slug: t.slug, name: t.name }))}
+                                defaultTour={selected?.slug}
+                            />
                         </div>
-                    </aside>
-
-                    <EnquiryForm
-                        tours={all.map((t) => ({ slug: t.slug, name: t.name }))}
-                        defaultTour={selected?.slug}
-                    />
+                    </div>
                 </div>
             </div>
         </>

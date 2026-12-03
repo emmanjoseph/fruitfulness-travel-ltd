@@ -7,7 +7,7 @@ import { ArrowUpRight, Check, X } from "lucide-react";
 import { getTour, listTours } from "@/lib/tours";
 import { imageUrl } from "@/lib/images";
 import ScrollWordReveal from "@/components/ui/scroll-reveal";
-import TourHero from "@/components/sections/tour-detail-hero";
+import TourHero, { HeroButton } from "@/components/sections/tour-detail-hero";
 import TourFacts, { Effort } from "@/components/tour-facts";
 import DayByDay, { type Day } from "@/components/day-by-day";
 import StickyBookingBar from "@/components/sticky-booking-bar";
@@ -15,14 +15,33 @@ import RelatedJourneys from "@/components/sections/related-journeys";
 
 type Props = { params: Promise<{ slug: string }> };
 
+/* Louver, light edition
+   Hero stays dark. Below it the page is chalk paper (#EFECE4) with ink text (#0D0D0B),
+   vermilion #FF3D17 as the single accent, ink hairlines. One dark block (booking) for contrast.
+   Fonts come from lib/fonts.ts variables. Radius: 4px cards/images, 40px pills. */
+const fDisplay = "font-[family-name:var(--font-display)]";
+const fSerif = "font-[family-name:var(--font-serif)]";
+const fSans = "font-[family-name:var(--font-sans)]";
+const fMono = "font-[family-name:var(--font-mono)]";
+
+const hairline = "border-[rgba(13,13,11,0.16)]";
+const caption = `${fMono} text-xs font-medium uppercase tracking-[0.04em] text-[rgba(13,13,11,0.6)]`;
+const h3 = `${fSerif} text-[30px] leading-[1.05] tracking-[-0.01em]`;
+const body = `${fSans} text-[15px] leading-normal text-[rgba(13,13,11,0.72)]`;
+
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
 // Only add points your real booking terms support, e.g. "Deposit holds your place".
 const ASSURANCES: string[] = [];
 
 export async function generateStaticParams() {
-    const tours = await listTours();
-    return tours.map((t) => ({ slug: t.slug }));
+    const { tours } = await listTours({
+        limit: 100,
+    });
+
+    return tours.map((t) => ({
+        slug: t.slug,
+    }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -38,14 +57,44 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 function Section({ label, id, children }: { label: string; id?: string; children: ReactNode }) {
     return (
-        <section id={id} className="container mx-auto scroll-mt-8 px-2">
-            <div className="grid gap-6 border-t border-border/80 py-12 lg:grid-cols-[1fr_3fr] lg:gap-12">
-                <h2 className="text-[15px] font-bold uppercase text-muted-foreground">[ {label} ]</h2>
+        <section id={id} className="container mx-auto scroll-mt-8 px-5 md:px-10 lg:px-20">
+            <div className={`grid gap-8 border-t ${hairline} py-[65px] md:py-[90px] lg:grid-cols-[1fr_3fr] lg:gap-12`}>
+                <h2 className="flex items-baseline gap-3 self-start lg:sticky lg:top-24">
+                    <span
+                        aria-hidden="true"
+                        className={`${fDisplay} text-[44px] font-black leading-none text-[#FF3D17] [counter-increment:section] before:content-[counter(section,decimal-leading-zero)]`}
+                    />
+                    <span className={caption}>({label})</span>
+                </h2>
                 <div>{children}</div>
             </div>
         </section>
     );
 }
+
+
+function Rows({ items, icon }: { items: string[]; icon: "yes" | "no" }) {
+    const Icon = icon === "yes" ? Check : X;
+    return (
+        <ul>
+            {items.map((t) => (
+                <li key={t} className={`${body} flex gap-3 border-b ${hairline} py-3.5 first:border-t`}>
+                    <Icon size={16} className={`mt-1 shrink-0 ${icon === "yes" ? "text-[#FF3D17]" : "text-[rgba(13,13,11,0.4)]"}`} />
+                    {t}
+                </li>
+            ))}
+        </ul>
+    );
+}
+
+// collage sizes for the photo section (desktop 12-col grid)
+const COLLAGE = [
+    "col-span-2 aspect-[4/3] md:col-span-7",
+    "aspect-[4/5] md:col-span-5 md:aspect-auto",
+    "aspect-square md:col-span-4 md:aspect-[4/3]",
+    "aspect-square md:col-span-4 md:aspect-[4/3]",
+    "col-span-2 aspect-[16/9] md:col-span-4 md:aspect-[4/3]",
+];
 
 async function TourContent({ params }: Props) {
     const { slug } = await params;
@@ -64,9 +113,9 @@ async function TourContent({ params }: Props) {
         .map((g) => imageUrl(g as string, 600));
     const photos: string[] = (tour.gallery ?? []).filter((g: string) => g !== tour.cover_image).slice(0, 5);
 
-
     return (
-        <main>
+        <main className="bg-[#EFECE4] text-[#0D0D0B] [counter-reset:section]">
+            {/* hero stays dark */}
             <TourHero
                 title={tour.name}
                 image={imageUrl(tour.cover_image, 2000)}
@@ -76,18 +125,12 @@ async function TourContent({ params }: Props) {
                 chips={[typeLabel, tour.duration, route.slice(0, 2).join(" · ")]}
                 gallery={cards}
             >
-                <Link
-                    href={enquire}
-                    className="flex items-center gap-1 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition hover:scale-105 active:scale-95"
-                >
-                    Enquire <ArrowUpRight size={16} />
-                </Link>
-                <a
-                    href="#itinerary"
-                    className="rounded-full border border-white/40 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/10"
-                >
+                <HeroButton href={enquire} variant="accent">
+                    Enquire <ArrowUpRight size={16} className="ml-1" />
+                </HeroButton>
+                <HeroButton href="#itinerary" variant="light">
                     See itinerary
-                </a>
+                </HeroButton>
             </TourHero>
 
             <TourFacts
@@ -104,43 +147,55 @@ async function TourContent({ params }: Props) {
             <Section label="Overview">
                 <ScrollWordReveal
                     text={tour.overview}
-                    className="max-w-4xl text-2xl leading-tight md:text-4xl"
+                    className={`${fSerif} max-w-4xl text-[32px] leading-[1.08] tracking-[-0.01em] md:text-[56px]`}
                 />
             </Section>
 
+            {/* highlights: an editorial numbered index instead of boxes */}
             {tour.highlights?.length > 0 && (
                 <Section label="Highlights">
-                    <ul className="grid gap-3 sm:grid-cols-2">
-                        {tour.highlights.map((h: string) => (
-                            <li key={h} className="flex gap-3 rounded-2xl bg-neutral-100 p-4 text-sm">
-                                <Check size={18} className="mt-0.5 shrink-0" />
-                                {h}
+                    <ol className="grid gap-x-12 sm:grid-cols-2">
+                        {tour.highlights.map((h: string, n: number) => (
+                            <li
+                                key={h}
+                                className={`group flex items-baseline gap-4 border-t ${hairline} py-5 transition-[padding] duration-300 hover:pl-3`}
+                            >
+                                <span className={`${fDisplay} text-[32px] font-black leading-none text-[rgba(13,13,11,0.25)] transition-colors group-hover:text-[#FF3D17]`}>
+                                    {String(n + 1).padStart(2, "0")}
+                                </span>
+                                <span className={`${fSans} text-lg leading-snug`}>{h}</span>
                             </li>
                         ))}
-                    </ul>
+                    </ol>
                 </Section>
             )}
 
-            {/* optional columns: great_for / not_for (text arrays) */}
+            {/* great_for / not_for: one solid card, one outlined */}
             {(tour.great_for?.length > 0 || tour.not_for?.length > 0) && (
                 <Section label="Is it for you?">
-                    <div className="grid gap-10 sm:grid-cols-2">
+                    <div className="grid gap-4 sm:grid-cols-2">
                         {tour.great_for?.length > 0 && (
-                            <div className="space-y-4">
-                                <h3 className="text-lg font-semibold">You&apos;ll love it if…</h3>
-                                <ul className="space-y-2 text-sm text-neutral-600">
+                            <div className="space-y-6 rounded-[4px] bg-[#0D0D0B] p-8 text-[#EFECE4]">
+                                <h3 className={h3}>You&apos;ll love it if…</h3>
+                                <ul className="space-y-3">
                                     {tour.great_for.map((g: string) => (
-                                        <li key={g} className="flex gap-2"><Check size={16} className="mt-0.5 shrink-0" />{g}</li>
+                                        <li key={g} className={`${fSans} flex gap-3 text-[15px] leading-normal text-[rgba(239,236,228,0.8)]`}>
+                                            <Check size={16} className="mt-1 shrink-0 text-[#FF3D17]" />
+                                            {g}
+                                        </li>
                                     ))}
                                 </ul>
                             </div>
                         )}
                         {tour.not_for?.length > 0 && (
-                            <div className="space-y-4">
-                                <h3 className="text-lg font-semibold">Probably not if…</h3>
-                                <ul className="space-y-2 text-sm text-neutral-600">
+                            <div className={`space-y-6 rounded-[4px] border ${hairline} p-8`}>
+                                <h3 className={h3}>Probably not if…</h3>
+                                <ul className="space-y-3">
                                     {tour.not_for.map((g: string) => (
-                                        <li key={g} className="flex gap-2"><X size={16} className="mt-0.5 shrink-0" />{g}</li>
+                                        <li key={g} className={`${body} flex gap-3`}>
+                                            <X size={16} className="mt-1 shrink-0 text-[rgba(13,13,11,0.4)]" />
+                                            {g}
+                                        </li>
                                     ))}
                                 </ul>
                             </div>
@@ -155,23 +210,22 @@ async function TourContent({ params }: Props) {
                 </Section>
             )}
 
+            {/* photos: asymmetric collage with mono index tags */}
             {photos.length > 0 && (
                 <Section label={`${photos.length} ${photos.length === 1 ? "Photo" : "Photos"}`}>
-                    <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+                    <div className="grid grid-cols-2 gap-3 md:grid-cols-12">
                         {photos.map((g, i) => (
-                            <div
-                                key={g}
-                                className={`relative overflow-hidden rounded-2xl ${
-                                    i === 0 ? "col-span-2 aspect-[4/3] md:row-span-2 md:aspect-auto md:min-h-[360px]" : "aspect-[4/3]"
-                                }`}
-                            >
+                            <div key={g} className={`group relative overflow-hidden rounded-[4px] ${COLLAGE[i % COLLAGE.length]}`}>
                                 <Image
                                     src={imageUrl(g, 1200)}
                                     alt=""
                                     fill
-                                    sizes={i === 0 ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"}
-                                    className="object-cover"
+                                    sizes={i < 2 ? "(min-width: 768px) 55vw, 100vw" : "(min-width: 768px) 30vw, 50vw"}
+                                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                                 />
+                                <span className={`${fMono} absolute bottom-3 left-3 rounded-[40px] bg-[#0D0D0B]/60 px-2.5 py-1 text-[11px] font-medium tracking-[0.04em] text-[#EFECE4] backdrop-blur`}>
+                                    {String(i + 1).padStart(2, "0")}
+                                </span>
                             </div>
                         ))}
                     </div>
@@ -179,25 +233,17 @@ async function TourContent({ params }: Props) {
             )}
 
             <Section label="What's included">
-                <div className="grid gap-10 sm:grid-cols-2">
+                <div className="grid gap-10 sm:grid-cols-2 sm:gap-12">
                     {tour.inclusions?.length > 0 && (
-                        <div className="space-y-4">
-                            <h3 className="text-lg font-semibold">Included</h3>
-                            <ul className="space-y-2 text-sm">
-                                {tour.inclusions.map((i: string) => (
-                                    <li key={i} className="flex gap-2"><Check size={16} className="mt-0.5 shrink-0" />{i}</li>
-                                ))}
-                            </ul>
+                        <div className="space-y-5">
+                            <h3 className={h3}>Included</h3>
+                            <Rows items={tour.inclusions} icon="yes" />
                         </div>
                     )}
                     {tour.exclusions?.length > 0 && (
-                        <div className="space-y-4">
-                            <h3 className="text-lg font-semibold">Not included</h3>
-                            <ul className="space-y-2 text-sm text-neutral-600">
-                                {tour.exclusions.map((e: string) => (
-                                    <li key={e} className="flex gap-2"><X size={16} className="mt-0.5 shrink-0" />{e}</li>
-                                ))}
-                            </ul>
+                        <div className="space-y-5">
+                            <h3 className={h3}>Not included</h3>
+                            <Rows items={tour.exclusions} icon="no" />
                         </div>
                     )}
                 </div>
@@ -205,47 +251,53 @@ async function TourContent({ params }: Props) {
 
             {(tour.transport || accommodation.length > 0) && (
                 <Section label="Good to know">
-                    <dl className="grid gap-8 sm:grid-cols-2">
+                    <dl className="grid gap-10 sm:grid-cols-2 sm:gap-12">
                         {tour.transport && (
-                            <div className="space-y-1">
-                                <dt className="text-xs uppercase text-muted-foreground">Getting around</dt>
-                                <dd className="text-base font-semibold">{tour.transport}</dd>
+                            <div className="space-y-3">
+                                <dt className={caption}>Getting around</dt>
+                                <dd className={`${fSerif} text-[32px] leading-[1.08] tracking-[-0.01em]`}>{tour.transport}</dd>
                             </div>
                         )}
                         {accommodation.length > 0 && (
-                            <div className="space-y-1">
-                                <dt className="text-xs uppercase text-muted-foreground">Where you&apos;ll stay</dt>
-                                <dd className="text-base font-semibold">{accommodation.join(" · ")}</dd>
+                            <div className="space-y-3">
+                                <dt className={caption}>Where you&apos;ll stay</dt>
+                                <dd className={`${fSerif} text-[32px] leading-[1.08] tracking-[-0.01em]`}>{accommodation.join(" · ")}</dd>
                             </div>
                         )}
                     </dl>
                 </Section>
             )}
 
-            {/* booking block */}
-            <section className="container mx-auto px-2 py-14">
-                <div className="grid gap-8 rounded-[32px] bg-neutral-900 p-8 text-white md:grid-cols-[1fr_auto] md:items-end md:p-12">
-                    <div className="space-y-4">
-                        <p className="text-xs uppercase text-white/60">From</p>
-                        <p className="text-5xl font-bold tracking-tighter">
-                            {price} <span className="text-base font-normal text-white/60">pp</span>
+            {/* booking block: the one dark moment on the light page */}
+            <section className="container mx-auto px-5 pb-[65px] md:px-10 md:pb-[90px] lg:px-20">
+                <div className="grid gap-10 rounded-[4px] bg-[#0D0D0B] p-8 text-[#EFECE4] md:grid-cols-[1fr_auto] md:items-end md:p-14">
+                    <div className="space-y-5">
+                        <p className={`${fMono} text-xs font-medium uppercase tracking-[0.04em] text-[rgba(239,236,228,0.6)]`}>(From)</p>
+                        <p className={`${fDisplay} text-[clamp(80px,14vw,220px)] font-black uppercase leading-[0.82] tracking-[-0.01em]`}>
+                            {price}
+                            <span className={`${fMono} ml-3 align-top text-xs font-medium tracking-[0.04em] text-[#FF3D17]`}>PP</span>
                         </p>
-                        <p className="max-w-md text-sm text-white/70">
+                        <p className={`${fSans} max-w-md text-[15px] leading-normal text-[rgba(239,236,228,0.72)]`}>
                             Tell us your dates and group size and we&apos;ll put together a quote for this journey.
                         </p>
                         {ASSURANCES.length > 0 && (
-                            <ul className="space-y-1 text-sm text-white/80">
+                            <ul className="space-y-2">
                                 {ASSURANCES.map((a) => (
-                                    <li key={a} className="flex gap-2"><Check size={16} className="mt-0.5 shrink-0" />{a}</li>
+                                    <li key={a} className={`${fSans} flex gap-3 text-[15px] text-[rgba(239,236,228,0.8)]`}>
+                                        <Check size={16} className="mt-1 shrink-0 text-[#FF3D17]" />
+                                        {a}
+                                    </li>
                                 ))}
                             </ul>
                         )}
                     </div>
                     <Link
                         href={enquire}
-                        className="flex items-center justify-center gap-1 rounded-full bg-white px-8 py-4 text-sm font-semibold text-black transition hover:scale-105 active:scale-95"
+                        aria-label="Enquire about this tour"
+                        className="group flex h-36 w-36 shrink-0 flex-col items-center justify-center gap-1 rounded-full bg-[#FF3D17] text-[#0D0D0B] transition duration-300 hover:scale-105 hover:bg-[#C92A0C] active:scale-95 md:h-44 md:w-44"
                     >
-                        Enquire about this tour <ArrowUpRight size={16} />
+                        <span className={`${fMono} text-xs font-medium uppercase tracking-[0.04em]`}>Enquire</span>
+                        <ArrowUpRight size={32} className="transition-transform duration-300 group-hover:rotate-45" />
                     </Link>
                 </div>
             </section>
@@ -258,7 +310,7 @@ async function TourContent({ params }: Props) {
 
 export default function TourPage({ params }: Props) {
     return (
-        <Suspense fallback={<div className="min-h-screen bg-black" />}>
+        <Suspense fallback={<div className="min-h-screen bg-[#0D0D0B]" />}>
             <TourContent params={params} />
         </Suspense>
     );

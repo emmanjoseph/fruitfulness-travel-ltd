@@ -12,11 +12,9 @@ const input =
 function Field({ id, label, error, children }: { id: string; label: string; error?: string; children: ReactNode }) {
     return (
         <div>
-            <label htmlFor={id} className="mb-2 block text-xs font-semibold uppercase text-white/60">
-                {label}
-            </label>
+            <label htmlFor={id} className="mb-2 block text-xs font-semibold uppercase text-white/60">{label}</label>
             {children}
-            {error && <p className="mt-1 text-xs text-red-400">{error}</p>}
+            {error && <p id={`${id}-error`} role="alert" className="mt-1 text-xs text-red-400">{error}</p>}
         </div>
     );
 }

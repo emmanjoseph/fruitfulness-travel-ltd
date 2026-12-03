@@ -1,234 +1,102 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
-    AnimatePresence,
-    animate,
-    motion,
-    useMotionValue,
-    useReducedMotion,
-    useTransform,
-} from "framer-motion";
-import { Pause, Play } from "lucide-react";
-import ScrollWordReveal from "@/components/ui/scroll-reveal";
+    Big_Shoulders,
+    Geist,
+    Geist_Mono,
+    Instrument_Serif,
+} from "next/font/google";
 
-const highlights = [
-    {
-        title: "Discover the wild beauty of East Africa.",
-        subtitle: "Maasai Mara, Kenya",
-        image: "https://images.unsplash.com/photo-1511283878565-0833bf39de9d?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
-    },
-    {
-        title: "Experience the magic of the African wilderness.",
-        subtitle: "Amboseli, Kenya",
-        image: "https://images.unsplash.com/photo-1631646109206-4b5616964f84?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
-    },
-    {
-        title: "Explore landscapes beyond imagination.",
-        subtitle: "Ngorongoro, Tanzania",
-        image: "https://plus.unsplash.com/premium_photo-1697729506473-f0f7e3a5407c?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
-    },
-    {
-        title: "Escape to a paradise along the coast.",
-        subtitle: "Diani Beach, Kenya",
-        image: "https://images.unsplash.com/photo-1758040216495-5bbaefe6e4c6?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
-    },
-    {
-        title: "Find your next unforgettable adventure.",
-        subtitle: "Nairobi, Kenya",
-        image: "https://images.unsplash.com/photo-1611348524140-53c9a25263d6?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
-    },
-];
+// If your Next version doesn't export `Big_Shoulders`, use `Big_Shoulders_Display`.
+const display = Big_Shoulders({ subsets: ["latin"], weight: "900", variable: "--font-display" });
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "italic", variable: "--font-serif" });
+const sans = Geist({ subsets: ["latin"], variable: "--font-sans" });
+const mono = Geist_Mono({ subsets: ["latin"], weight: "500", variable: "--font-mono" });
 
-const slideDuration = 5000;
-const smooth = [0.22, 1, 0.36, 1] as const;
+const pills = {
+    mara: "https://images.unsplash.com/photo-1511283878565-0833bf39de9d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    amboseli: "https://images.unsplash.com/photo-1631646109206-4b5616964f84?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    diani: "https://images.unsplash.com/photo-1758040216495-5bbaefe6e4c6?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+};
 
-export default function TravelHighlights() {
-    const [active, setActive] = useState(0);
-    const [playing, setPlaying] = useState(true);
-    const reduceMotion = useReducedMotion();
-
-    // 0 -> 1 progress of the current slide, drives the bar fill
-    const progress = useMotionValue(0);
-    const fillWidth = useTransform(progress, (v) => `${v * 100}%`);
-
-    useEffect(() => {
-        if (!playing || reduceMotion) return;
-
-        // resume from wherever the bar was paused
-        const remaining = slideDuration * (1 - progress.get());
-
-        const controls = animate(progress, 1, {
-            duration: remaining / 1000,
-            ease: "linear",
-            onComplete: () => {
-                progress.set(0);
-                setActive((current) => (current + 1) % highlights.length);
-            },
-        });
-
-        return () => controls.stop();
-    }, [active, playing, reduceMotion, progress]);
-
-    const getIndex = (offset: number) =>
-        (active + offset + highlights.length) % highlights.length;
-
-    const goTo = (index: number) => {
-        progress.set(0);
-        setActive(index);
-    };
-
+function Pill({ src, className }: { src: string; className: string }) {
     return (
-        <section className="overflow-hidden bg-black py-28 text-white">
-            <div className="mx-auto mb-10 container px-2 space-y-9">
-                <h2 className="text-2xl font-semibold tracking-tight sm:text-4xl">
-                    Get the highlights.
-                </h2>
+        <span
+            aria-hidden
+            className={`relative inline-block shrink-0 overflow-hidden rounded-full ${className}`}
+        >
+            <Image src={src} alt="" fill sizes="210px" className="object-cover" />
+        </span>
+    );
+}
 
-                <ScrollWordReveal
-                    className={'text-xl max-w-[56ch] font-medium'}
-                    text={'Africa is vast, vibrant, and full of contrast. ' +
-                        'From golden savannas and ancient deserts to lively cities, rainforest trails, and turquoise coastlines, ' +
-                        'every journey reveals something different. It is a place of deep culture, warm hospitality, unforgettable wildlife, ' +
-                        'and stories that stay with you long after you leave.'}/>
-            </div>
+const line =
+    "flex flex-wrap items-center gap-x-3 gap-y-0.5 min-[810px]:gap-x-4 min-[1440px]:gap-x-5";
 
-            <div className="relative">
-                {/* Carousel */}
-                <div className="flex items-center justify-center gap-5 px-5">
-                    <AnimatePresence initial={false} mode="popLayout">
-                        {[-1, 0, 1].map((offset) => {
-                            const index = getIndex(offset);
-                            const item = highlights[index];
-                            const isActive = offset === 0;
+export default function TravelIntro() {
+    return (
+        <section
+            className={`${display.variable} ${serif.variable} ${sans.variable} ${mono.variable} bg-[#0D0D0B] text-[#efece4]`}
+        >
+            <div className="mx-auto flex container flex-col gap-7 px-2 pb-16 pt-14 min-[810px]:gap-9 min-[810px]:px-2 min-[810px]:pb-[90px] min-[810px]:pt-[72px] min-[1440px]:gap-12  min-[1440px]:pb-[110px] min-[1440px]:pt-[90px]">
+                {/* Label row */}
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 font-[family-name:var(--font-mono)] text-xs font-medium uppercase leading-[1.4] tracking-[0.04em] text-[#efece4]/60">
+                    <p>(01) — Intro</p>
+                    <p>Nairobi · Safaris across East Africa</p>
+                </div>
 
-                            return (
-                                <motion.article
-                                    // stable key per slide, so the same card
-                                    // animates from small -> big instead of remounting
-                                    key={index}
-                                    layout="position"
-                                    initial={{ opacity: 0, x: 120 }}
-                                    animate={{
-                                        x: 0,
-                                        width: isActive ? "min(75vw, 1240px)" : "16vw",
-                                        height: "min(40vw, 670px)",
-                                        opacity: isActive ? 1 : 0.65,
-                                        scale: isActive ? 1 : 0.96,
-                                    }}
-                                    exit={{ opacity: 0, x: -120 }}
-                                    transition={{ duration: 0.8, ease: smooth }}
-                                    className="relative hidden shrink-0 overflow-hidden rounded-[35px] sm:block"
-                                >
-                                    <Image
-                                        src={item.image}
-                                        alt={item.subtitle}
-                                        fill
-                                        priority={isActive}
-                                        sizes="75vw"
-                                        className="object-cover"
-                                    />
+                <div className="flex flex-col gap-1 font-[family-name:var(--font-display)] text-[46px] font-black uppercase leading-[0.95] tracking-[-0.01em] min-[810px]:gap-1.5 min-[810px]:text-[82px] min-[810px]:leading-[0.9] min-[1440px]:gap-1 min-[1440px]:text-[132px] min-[1440px]:leading-[0.88]">
+                    <h2 className="sr-only">We craft safaris that refuse to stand still.</h2>
 
-                                    <div className="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black/30" />
+                    <span aria-hidden className={line}>
+        <span>We craft</span>
+        <Pill
+            src={pills.mara}
+            className="h-10 w-[90px] min-[810px]:h-[60px] min-[810px]:w-[130px] min-[1440px]:h-[92px] min-[1440px]:w-[210px]"
+        />
+        <span>safaris</span>
+    </span>
 
-                                    {isActive && (
-                                        <motion.div
-                                            initial={{ opacity: 0, y: 20 }}
-                                            animate={{ opacity: 1, y: 0 }}
-                                            transition={{ duration: 0.5, delay: 0.3 }}
-                                            className="absolute left-8 top-8 max-w-xl sm:left-12 sm:top-12"
-                                        >
-                                            <p className="mb-3 text-sm font-medium text-white">
-                                                {item.subtitle}
-                                            </p>
+                    <span aria-hidden className={line}>
+        <span>that</span>
+        <span className="font-[family-name:var(--font-serif)] text-[48px] font-normal normal-case italic leading-[0.95] text-[#80FF00] underline decoration-[0.04em] underline-offset-[0.08em] min-[810px]:text-[86px] min-[810px]:leading-[0.92] min-[1440px]:text-[136px] min-[1440px]:leading-[0.9]">
+            refuse
+        </span>
+        <Pill
+            src={pills.amboseli}
+            className="h-10 w-[90px] min-[810px]:h-[60px] min-[810px]:w-[120px] min-[1440px]:h-[92px] min-[1440px]:w-[180px]"
+        />
+        <span>to stand</span>
+    </span>
 
-                                            <h3 className="text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl">
-                                                {item.title}
-                                            </h3>
-                                        </motion.div>
-                                    )}
-                                </motion.article>
-                            );
-                        })}
-                    </AnimatePresence>
+                    {/* Third row: "still." on the left, paragraph on the right (no absolute positioning) */}
+                    <div className="flex flex-col gap-20 min-[1440px]:flex-row min-[1440px]:items-end min-[1440px]:justify-between min-[1440px]:gap-10">
+        <span aria-hidden className={line}>
+            <span>still.</span>
+            <Pill
+                src={pills.diani}
+                className="h-10 w-[60px] min-[810px]:h-[60px] min-[810px]:w-[90px] min-[1440px]:h-[92px] min-[1440px]:w-[130px]"
+            />
+        </span>
 
-                    {/* Mobile card */}
-                    <div className="relative w-full overflow-hidden rounded-3xl sm:hidden">
-                        <AnimatePresence mode="wait">
-                            <motion.div
-                                key={active}
-                                initial={{ opacity: 0, x: 60 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                exit={{ opacity: 0, x: -60 }}
-                                transition={{ duration: 0.6, ease: smooth }}
-                                className="relative aspect-[4/5] w-full"
+                        <div className="flex w-full flex-col items-start gap-5 font-sans normal-case min-[810px]:w-[440px] min-[1440px]:w-[400px] min-[1440px]:shrink-0">
+                            <p className="font-[family-name:var(--font-sans)] text-[17px] font-normal leading-[1.5] tracking-normal text-[#efece4]/70">
+                                Tailor-made safaris, beach escapes and mountain treks across East
+                                Africa — planned by locals who'd rather you feel the wild than just
+                                see it.
+                            </p>
+
+                            <Link
+                                href="/plan"
+                                className="inline-flex w-fit items-center gap-2.5 border-b border-[#efece4]/50 pb-1 font-[family-name:var(--font-sans)] text-base font-medium leading-[1.3] tracking-[-0.01em] text-[#efece4] transition-colors hover:border-[#efece4]"
                             >
-                                <Image
-                                    src={highlights[active].image}
-                                    alt={highlights[active].subtitle}
-                                    fill
-                                    priority
-                                    sizes="100vw"
-                                    className="object-cover"
-                                />
-
-                                <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/50" />
-
-                                <div className="absolute left-6 top-6">
-                                    <p className="mb-2 text-sm text-white/70">
-                                        {highlights[active].subtitle}
-                                    </p>
-
-                                    <h3 className="max-w-sm text-2xl font-semibold">
-                                        {highlights[active].title}
-                                    </h3>
-                                </div>
-                            </motion.div>
-                        </AnimatePresence>
+                                Plan your trip ↗
+                            </Link>
+                        </div>
                     </div>
                 </div>
-            </div>
-
-            {/* Controls */}
-            <div className="mt-6 flex items-center justify-center gap-4">
-                <div className="flex items-center gap-2 rounded-full bg-white/5 px-5 py-4">
-                    {highlights.map((item, index) => {
-                        const isCurrent = active === index;
-
-                        return (
-                            <motion.button
-                                key={item.subtitle}
-                                onClick={() => goTo(index)}
-                                aria-label={`Go to slide ${index + 1}`}
-                                aria-current={isCurrent}
-                                initial={false}
-                                animate={{ width: isCurrent ? 48 : 8 }}
-                                transition={{ duration: 0.5, ease: smooth }}
-                                className="relative h-2 overflow-hidden rounded-full bg-white/30 transition-colors hover:bg-white/50"
-                            >
-                                {isCurrent && (
-                                    <motion.span
-                                        style={{ width: reduceMotion ? "100%" : fillWidth }}
-                                        className="absolute inset-y-0 left-0 rounded-full bg-white"
-                                    />
-                                )}
-                            </motion.button>
-                        );
-                    })}
-                </div>
-
-                <button
-                    onClick={() => setPlaying((current) => !current)}
-                    aria-label={playing ? "Pause slideshow" : "Play slideshow"}
-                    className="flex size-14 items-center justify-center rounded-full bg-white/5 transition-colors hover:bg-white/10"
-                >
-                    {playing ? (
-                        <Pause className="size-5 fill-white" />
-                    ) : (
-                        <Play className="size-5 fill-white" />
-                    )}
-                </button>
             </div>
         </section>
     );

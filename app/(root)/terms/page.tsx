@@ -1,25 +1,7 @@
 import React from "react";
-import Link from "next/link";
-import {
-    ArrowUpRight,
-    Ban,
-    CalendarCheck,
-    CreditCard,
-    FileText,
-    Globe,
-    HelpCircle,
-    Mail,
-    MapPin,
-    Phone,
-    Plane,
-    RefreshCw,
-    Scale,
-    ShieldCheck,
-    Syringe,
-    Users,
-    XCircle,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import PageHero from "@/components/pages-hero";
+import { HeroButton } from "@/components/sections/tour-detail-hero";
 
 export const metadata = {
     title: "Terms & Conditions | Fruitfulness Travel",
@@ -27,8 +9,22 @@ export const metadata = {
         "Review Fruitfulness Travel Limited's booking terms, payment rules, cancellation policy, travel document requirements, and liability details.",
 };
 
+/* Louver theme (dark)
+   Background #0D0D0B · Foreground #EFECE4 · Accent #FF3D17 · Hairline rgba(239,236,228,.16)
+   Fonts from lib/fonts.ts variables. Radius 4px cards, 40px pills. */
+const fDisplay = "font-[family-name:var(--font-display)]";
+const fSerif = "font-[family-name:var(--font-serif)]";
+const fSans = "font-[family-name:var(--font-sans)]";
+const fMono = "font-[family-name:var(--font-mono)]";
+
+const hairline = "border-[rgba(239,236,228,0.16)]";
+const caption = `${fMono} text-xs font-medium uppercase tracking-[0.04em] text-[rgba(239,236,228,0.6)]`;
+
 const P = ({ children }: { children: React.ReactNode }) => (
-    <p className="text-sm leading-relaxed text-zinc-300">{children}</p>
+    <p className={`${fSans} text-[15px] leading-relaxed text-[rgba(239,236,228,0.72)]`}>{children}</p>
+);
+const S = ({ children }: { children: React.ReactNode }) => (
+    <strong className="font-medium text-[#EFECE4]">{children}</strong>
 );
 
 const cancellationTiers = [
@@ -38,11 +34,16 @@ const cancellationTiers = [
     { period: "Above 14 days before departure", fee: "25%" },
 ];
 
+const contact = [
+    { label: "Address", value: "Viewpark Towers 17th floor, 100-102, Nairobi, Kenya" },
+    { label: "Email", value: "info@fruitfulnesstravel.co.ke", href: "mailto:info@fruitfulnesstravel.co.ke" },
+    { label: "Phone", value: "+254 769 322 991", href: "tel:+254769322991" },
+];
+
 const termsSections = [
     {
         id: "website-terms",
         title: "Website Terms and Conditions",
-        icon: Globe,
         content: (
             <div className="space-y-4">
                 <P>
@@ -65,7 +66,6 @@ const termsSections = [
     {
         id: "booking",
         title: "Booking",
-        icon: CalendarCheck,
         content: (
             <div className="space-y-4">
                 <P>
@@ -74,38 +74,37 @@ const termsSections = [
                     Fruitfulness Travel Limited will try to offer you an alternative property of similar standard
                     and location.
                 </P>
-                <P>
-                    A booking is binding for both the customer and travel agency once the deposit has been paid.
-                </P>
+                <P>A booking is binding for both the customer and travel agency once the deposit has been paid.</P>
             </div>
         ),
     },
     {
         id: "payment",
         title: "Condition of Payment",
-        icon: CreditCard,
         content: (
-            <div className="space-y-4">
+            <div className="space-y-6">
                 <P>
                     The following rules apply unless other conditions are stipulated in the tour itinerary or
                     practical information relating to the specific tour on our website.
                 </P>
                 <div className="grid gap-3 sm:grid-cols-2">
-                    <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                        <div className="font-semibold text-white">Peak Season Deposit</div>
-                        <p className="mt-2 text-xs text-zinc-300">
-                            A <strong className="text-white">50% mandatory deposit</strong> based on the total value
-                            of the respective booking is payable{" "}
-                            <strong className="text-white">7 days</strong> after receiving the consent to proceed.
-                        </p>
+                    <div className={`space-y-3 rounded-[4px] border ${hairline} p-6`}>
+                        <p className={caption}>(Peak season deposit)</p>
+                        <p className={`${fDisplay} text-[72px] font-black leading-[0.85] text-[#FF3D17]`}>50%</p>
+                        <P>
+                            A <S>mandatory deposit</S> based on the total value of the respective booking is payable{" "}
+                            <S>7 days</S> after receiving the consent to proceed.
+                        </P>
                     </div>
-                    <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                        <div className="font-semibold text-white">Balance of Payment</div>
-                        <p className="mt-2 text-xs text-zinc-300">
-                            To be paid strictly{" "}
-                            <strong className="text-white">60 days before arrival</strong>. All vouchers and
-                            confirmations will be sent once fully paid.
+                    <div className={`space-y-3 rounded-[4px] border ${hairline} p-6`}>
+                        <p className={caption}>(Balance of payment)</p>
+                        <p className={`${fDisplay} text-[72px] font-black uppercase leading-[0.85]`}>
+                            60 <span className="text-[32px]">days</span>
                         </p>
+                        <P>
+                            To be paid strictly <S>60 days before arrival</S>. All vouchers and confirmations will be
+                            sent once fully paid.
+                        </P>
                     </div>
                 </div>
             </div>
@@ -114,7 +113,6 @@ const termsSections = [
     {
         id: "safari-orientation",
         title: "Safari Orientation",
-        icon: Users,
         content: (
             <P>
                 Unless the safari is private, clients will share the safari facilities with others. Clients are
@@ -126,7 +124,6 @@ const termsSections = [
     {
         id: "itinerary-changes",
         title: "Changes in Itinerary",
-        icon: RefreshCw,
         content: (
             <P>
                 The sequence of itineraries is normally adhered to but the company reserves the right to make
@@ -140,24 +137,28 @@ const termsSections = [
     {
         id: "cancellation-customer",
         title: "Cancellation by the Customer",
-        icon: XCircle,
         content: (
-            <div className="space-y-4">
+            <div className="space-y-6">
                 <P>In case a booking is cancelled, the following cancellation fees shall apply:</P>
-                <ul className="space-y-2">
+                <ul>
                     {cancellationTiers.map((tier) => (
-                        <li
-                            key={tier.period}
-                            className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-xs"
-                        >
-                            <span className="text-zinc-300">{tier.period}</span>
-                            <span className="font-semibold text-rose-300">{tier.fee}</span>
+                        <li key={tier.period} className={`border-t ${hairline} py-4 last:border-b`}>
+                            <div className="flex items-baseline justify-between gap-4">
+                                <span className={`${fSans} text-base`}>{tier.period}</span>
+                                <span className={`${fDisplay} text-[32px] font-black leading-none`}>{tier.fee}</span>
+                            </div>
+                            {/* the bar shows how much of the booking is forfeited */}
+                            <div className="mt-3 h-1.5 w-full rounded-full bg-[rgba(239,236,228,0.12)]">
+                                <div className="h-full rounded-full bg-[#FF3D17]" style={{ width: tier.fee }} />
+                            </div>
                         </li>
                     ))}
                 </ul>
-                <div className="rounded-xl border border-rose-500/20 bg-rose-500/5 p-3.5 text-xs text-rose-200">
-                    <strong className="text-rose-300">Note:</strong> During peak season (July–September), a 100%
-                    non-refundable fee applies for accommodation costs.
+                <div className="border-l-2 border-[#FF3D17] py-1 pl-4">
+                    <P>
+                        <S>Note:</S> During peak season (July–September), a 100% non-refundable fee applies for
+                        accommodation costs.
+                    </P>
                 </div>
             </div>
         ),
@@ -165,7 +166,6 @@ const termsSections = [
     {
         id: "cancellation-agency",
         title: "Cancellation by Travel Agency",
-        icon: Ban,
         content: (
             <P>
                 In the unlikely event that Fruitfulness Travel Limited has to cancel a tour or service for any
@@ -180,7 +180,6 @@ const termsSections = [
     {
         id: "travel-documents",
         title: "Travel Documents",
-        icon: FileText,
         content: (
             <P>
                 If travel documents other than an invoice are required, these will be emailed or posted to the
@@ -192,7 +191,6 @@ const termsSections = [
     {
         id: "passports-visas",
         title: "Passports and Visas",
-        icon: Plane,
         content: (
             <P>
                 Unless otherwise specified, obtaining a passport and visa for entry to the country or countries in
@@ -206,7 +204,6 @@ const termsSections = [
     {
         id: "vaccination",
         title: "Vaccination Requirements",
-        icon: Syringe,
         content: (
             <P>
                 Information about which vaccinations are required should be obtained from your GP or physician. Any
@@ -219,7 +216,6 @@ const termsSections = [
     {
         id: "travel-insurance",
         title: "Travel Insurance",
-        icon: ShieldCheck,
         content: (
             <div className="space-y-4">
                 <P>
@@ -237,7 +233,6 @@ const termsSections = [
     {
         id: "liability",
         title: "Liability Limitations",
-        icon: Scale,
         content: (
             <div className="space-y-4">
                 <P>
@@ -250,7 +245,7 @@ const termsSections = [
                     cancellation or curtailment of the tour however caused, save to the extent that such loss was
                     caused directly by the negligence of Fruitfulness Travel Limited. In the case of a claim being
                     made, Fruitfulness Travel Limited must receive said claim in writing no later than{" "}
-                    <strong className="text-white">28 days</strong> from the end of our services under the contract.
+                    <S>28 days</S> from the end of our services under the contract.
                 </P>
             </div>
         ),
@@ -258,36 +253,36 @@ const termsSections = [
     {
         id: "claims",
         title: "Claims",
-        icon: HelpCircle,
         content: (
-            <div className="space-y-4">
+            <div className="space-y-6">
                 <P>
                     If you have a complaint it must be directed to Fruitfulness Travel Limited or our local
                     representative as soon as the problem comes to light so that we may rectify the situation.
                 </P>
                 <P>
                     Should you remain dissatisfied, please write to us setting out the complaint in detail within{" "}
-                    <strong className="text-white">28 days</strong> of the end of the tour. Should any legal dispute
-                    arise it must be settled in Nairobi, Kenya.
+                    <S>28 days</S> of the end of the tour. Should any legal dispute arise it must be settled in
+                    Nairobi, Kenya.
                 </P>
-                <div className="space-y-3 rounded-2xl border border-white/15 bg-white/5 p-5 text-xs text-zinc-300">
-                    <div className="flex items-center gap-2.5">
-                        <MapPin className="size-4 shrink-0 text-emerald-400" />
-                        <span>Viewpark Towers 17th floor, 100-102, Nairobi, Kenya</span>
-                    </div>
-                    <div className="flex items-center gap-2.5">
-                        <Mail className="size-4 shrink-0 text-emerald-400" />
-                        <a href="mailto:info@fruitfulnesstravel.co.ke" className="text-white hover:underline">
-                            info@fruitfulnesstravel.co.ke
-                        </a>
-                    </div>
-                    <div className="flex items-center gap-2.5">
-                        <Phone className="size-4 shrink-0 text-emerald-400" />
-                        <a href="tel:+254769322991" className="text-white hover:underline">
-                            +254 769 322 991
-                        </a>
-                    </div>
-                </div>
+                <dl>
+                    {contact.map((c) => (
+                        <div
+                            key={c.label}
+                            className={`grid gap-1 border-t ${hairline} py-4 last:border-b sm:grid-cols-[120px_1fr] sm:gap-6`}
+                        >
+                            <dt className={caption}>{c.label}</dt>
+                            <dd className={`${fSans} text-[17px]`}>
+                                {c.href ? (
+                                    <a href={c.href} className="transition-colors hover:text-[#FF3D17]">
+                                        {c.value}
+                                    </a>
+                                ) : (
+                                    c.value
+                                )}
+                            </dd>
+                        </div>
+                    ))}
+                </dl>
             </div>
         ),
     },
@@ -295,112 +290,119 @@ const termsSections = [
 
 const Page = () => {
     return (
-        <div>
-            {/* Hero Section */}
-            <div className="relative">
-                <PageHero
-                    title="Terms & Conditions"
-                    image="https://images.unsplash.com/photo-1658823201544-c38e58685942?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
-                    statement="Clear commitments and transparent standards for every luxury journey."
-                    meta={["Last updated: March 25, 2026", "Fruitfulness Travel Limited"]}
-                    items={[
-                        {
-                            title: "Transparent Bookings",
-                            text: "Clear payment schedules, verified lodge reservations, and straightforward cancellation policies.",
-                        },
-                        {
-                            title: "Wilderness Safety",
-                            text: "Responsible travel standards with licensed guides and clear traveler guidelines.",
-                        },
-                        {
-                            title: "Guest Peace of Mind",
-                            text: "Comprehensive agreements ensuring seamless safari coordination across East Africa.",
-                        },
-                    ]}
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/70 via-transparent " />
-            </div>
+        <div className="bg-[#0D0D0B] text-[#EFECE4]">
+            <PageHero
+                title="Terms & Conditions"
+                image="https://images.unsplash.com/photo-1652690527826-dcddbd1eb46e?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                statement="Clear commitments and transparent standards for every luxury journey."
+                meta={["Last updated: March 25, 2026", "Fruitfulness Travel Limited"]}
+                items={[
+                    {
+                        title: "Transparent Bookings",
+                        text: "Clear payment schedules, verified lodge reservations, and straightforward cancellation policies.",
+                    },
+                    {
+                        title: "Wilderness Safety",
+                        text: "Responsible travel standards with licensed guides and clear traveler guidelines.",
+                    },
+                    {
+                        title: "Guest Peace of Mind",
+                        text: "Comprehensive agreements ensuring seamless safari coordination across East Africa.",
+                    },
+                ]}
+            />
 
-            {/* Terms Content Body */}
-            <div className="bg-black py-20 text-zinc-200">
-                <div className="container mx-auto px-4 md:px-8">
-                    {/* Top Summary Card */}
-                    <div className="mx-auto max-w-4xl rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.08] to-white/[0.02] p-6 backdrop-blur-md md:p-8">
-                        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                            <div>
-                                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-400">
-                                    <span className="size-1.5 animate-pulse rounded-full bg-emerald-400" />
-                                    Active Agreement
-                                </span>
-                                <h2 className="mt-2 text-2xl font-bold tracking-tight text-white md:text-3xl">
-                                    Booking Terms & Travel Conditions
-                                </h2>
-                                <p className="mt-1 text-xs text-zinc-400">
-                                    Last updated March 25, 2026 • Registered in Nairobi, Kenya
-                                </p>
-                            </div>
-                            <Link
-                                href="/enquire"
-                                className="inline-flex items-center gap-1.5 self-start rounded-full bg-white px-5 py-2.5 text-xs font-semibold text-black transition hover:bg-zinc-200"
-                            >
-                                Plan an itinerary
-                                <ArrowUpRight className="size-3.5" />
-                            </Link>
-                        </div>
-                        <p className="mt-4 border-t border-white/10 pt-4 text-xs leading-relaxed text-zinc-400 md:text-sm">
+            <div className="container mx-auto px-5 py-[65px] md:px-10 md:py-[90px] lg:px-20">
+                {/* intro */}
+                <div className="grid gap-10 pb-[65px] md:pb-[90px] lg:grid-cols-[1fr_2fr] lg:gap-12">
+                    <div className="space-y-4">
+                        <span className={`${fMono} inline-flex items-center gap-2 rounded-[40px] border ${hairline} px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.04em] text-[rgba(239,236,228,0.6)]`}>
+                            <span className="size-1.5 rounded-full bg-[#FF3D17]" />
+                            Active agreement
+                        </span>
+                        <p className={caption}>Last updated March 25, 2026 · Registered in Nairobi, Kenya</p>
+                    </div>
+                    <div className="space-y-8">
+                        <h2 className={`${fSerif} text-[36px] leading-[1.05] tracking-[-0.01em] md:text-[64px]`}>
+                            Booking terms &amp; travel conditions
+                        </h2>
+                        <P>
                             Please be aware that it is important that you have familiarized yourself thoroughly with
                             the terms of agreement of a tour. These terms comprise the following elements: the
                             brochure and/or website information, including price list and itinerary and the invoice
                             and terms and conditions. If the tour is booked on the Fruitfulness Travel Limited
                             website you should read all the relevant information contained within the document.
-                        </p>
+                        </P>
+                        <HeroButton href="/enquire" variant="accent">
+                            Plan an itinerary <ArrowUpRight size={16} className="ml-1" />
+                        </HeroButton>
                     </div>
+                </div>
 
-                    {/* Terms Sections */}
-                    <div className="mx-auto mt-12 max-w-4xl space-y-8">
-                        {termsSections.map((section) => {
-                            const Icon = section.icon;
-                            return (
-                                <section
-                                    key={section.id}
-                                    id={section.id}
-                                    className="scroll-mt-24 rounded-3xl border border-white/10 bg-zinc-950/70 p-6 shadow-xl backdrop-blur-sm transition-colors hover:border-white/20 md:p-8"
-                                >
-                                    <div className="flex items-center gap-3 border-b border-white/10 pb-4">
-                                        <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white">
-                                            <Icon className="size-5 text-emerald-400" />
-                                        </div>
-                                        <h3 className="text-lg font-semibold tracking-tight text-white md:text-xl">
-                                            {section.title}
-                                        </h3>
-                                    </div>
-                                    <div className="mt-5">{section.content}</div>
-                                </section>
-                            );
-                        })}
+                {/* contents + sections */}
+                <div className="grid gap-12 lg:grid-cols-[1fr_2fr]">
+                    <aside className="lg:sticky lg:top-24 lg:self-start">
+                        <p className={`${caption} mb-4`}>(Contents)</p>
+                        <nav aria-label="Terms contents">
+                            <ol>
+                                {termsSections.map((s, n) => (
+                                    <li key={s.id}>
+                                        <a
+                                            href={`#${s.id}`}
+                                            className={`group flex items-baseline gap-3 border-t ${hairline} py-2.5 text-[rgba(239,236,228,0.6)] transition-colors hover:text-[#EFECE4]`}
+                                        >
+                                            <span className={`${fMono} text-xs tabular-nums text-[#FF3D17]`}>
+                                                {String(n + 1).padStart(2, "0")}
+                                            </span>
+                                            <span className={`${fSans} text-sm`}>{s.title}</span>
+                                        </a>
+                                    </li>
+                                ))}
+                            </ol>
+                        </nav>
+                    </aside>
+
+                    <div>
+                        {termsSections.map((section, n) => (
+                            <section
+                                key={section.id}
+                                id={section.id}
+                                className={`scroll-mt-24 border-t ${hairline} py-10 first:border-t-0 first:pt-0`}
+                            >
+                                <div className="mb-6 flex items-baseline gap-4">
+                                    <span className={`${fDisplay} text-[44px] font-black leading-none text-[#FF3D17]`}>
+                                        {String(n + 1).padStart(2, "0")}
+                                    </span>
+                                    <h3 className={`${fSerif} text-[30px] leading-[1.05] tracking-[-0.01em] md:text-[40px]`}>
+                                        {section.title}
+                                    </h3>
+                                </div>
+                                {section.content}
+                            </section>
+                        ))}
                     </div>
+                </div>
 
-                    {/* Bottom Support CTA Box */}
-                    <div className="mx-auto mt-16 max-w-4xl rounded-3xl border border-emerald-500/20 bg-emerald-950/20 p-8 text-center backdrop-blur-sm">
-                        <h3 className="text-xl font-semibold text-white">Need clarification on our terms?</h3>
-                        <p className="mx-auto mt-2 max-w-xl text-xs text-zinc-300 md:text-sm">
+                {/* closing CTA */}
+                <div className={`mt-[65px] border-t ${hairline} pt-[65px] md:mt-[90px] md:pt-[90px]`}>
+                    <h3 className={`${fDisplay} text-[clamp(56px,11vw,176px)] font-black uppercase leading-[0.86] tracking-[-0.01em]`}>
+                        Questions{" "}
+                        <span className={`${fSerif} text-[1.08em] font-normal normal-case text-[#FF3D17]`}>
+                            about the terms?
+                        </span>
+                    </h3>
+                    <div className="mt-8 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+                        <p className={`${fSans} max-w-xl text-[17px] leading-normal text-[rgba(239,236,228,0.72)]`}>
                             Our safari travel specialists are available to answer any questions about deposits,
                             payment schedules, or safari logistics.
                         </p>
-                        <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
-                            <Link
-                                href="/contact"
-                                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-xs font-semibold text-black transition hover:bg-zinc-200"
-                            >
-                                Contact our team
-                                <ArrowUpRight className="size-4" />
-                            </Link>
-                            <Link
-                                href="/privacy"
-                                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3 text-xs font-semibold text-white transition hover:bg-white/10"
-                            >
+                        <div className="flex flex-wrap items-center gap-3">
+                            <HeroButton href="/contact" variant="accent">
+                                Contact our team <ArrowUpRight size={16} className="ml-1" />
+                            </HeroButton>
+                            <HeroButton href="/privacy" variant="light">
                                 View Privacy Policy
-                            </Link>
+                            </HeroButton>
                         </div>
                     </div>
                 </div>

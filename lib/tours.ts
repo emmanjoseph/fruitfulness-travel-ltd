@@ -39,13 +39,56 @@ export async function listTours({
                                     type,
                                     sort,
                                     tags,
-                                }: { type?: string; sort?: string; tags?: string[] } = {}) {
+                                    page = 1,
+                                    limit = 8,
+                                }: {
+    type?: string;
+    sort?: string;
+    tags?: string[];
+    page?: number;
+    limit?: number;
+} = {}) {
     let tours = await getAllTours();
-    if (type) tours = tours.filter((t) => t.type === type);
-    if (tags?.length) {
-        tours = tours.filter((t) => t.tags?.some((tag: string) => tags.includes(tag)));
+
+    // Filter by type
+    if (type) {
+        tours = tours.filter((t) => t.type === type);
     }
-    return [...tours].sort(SORTS[isSortKey(sort) ? sort : "newest"]);
+
+    // Filter by tags
+    if (tags?.length) {
+        tours = tours.filter((t) =>
+            t.tags?.some((tag: string) => tags.includes(tag))
+        );
+    }
+
+    // Sort
+    tours = [...tours].sort(
+        SORTS[isSortKey(sort) ? sort : "newest"]
+    );
+
+    // Pagination
+    const total = tours.length;
+    const totalPages = Math.ceil(total / limit);
+    const currentPage = Math.min(
+        Math.max(1, page),
+        Math.max(1, totalPages)
+    );
+
+    const startIndex = (currentPage - 1) * limit;
+
+    const paginatedTours = tours.slice(
+        startIndex,
+        startIndex + limit
+    );
+
+    return {
+        tours: paginatedTours,
+        total,
+        totalPages,
+        currentPage,
+        limit,
+    };
 }
 
 // every tag in use, most common first
@@ -93,4 +136,8 @@ export async function getRelatedTours(slug: string, limit = 4) {
         )
         .slice(0, limit)
         .map(({ t }) => t);
+}
+
+export function UploadTours() {
+    
 }

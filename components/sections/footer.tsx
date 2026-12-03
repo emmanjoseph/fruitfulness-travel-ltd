@@ -1,14 +1,7 @@
-"use client";
-
-import { useEffect, useState, type ReactNode } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { motion } from "motion/react";
-
-const ease = [0.76, 0, 0.24, 1] as const;
-
-const FOOTER_IMAGE = "https://images.unsplash.com/photo-1532574754390-44dc5c6780bb?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"; // any wide landscape in /public
+import { display, serif, sans, mono } from "@/lib/fonts";
+import {connection} from "next/server"
 
 const explore = [
     { title: "Tours", href: "/tours" },
@@ -29,57 +22,47 @@ const legal = [
     { title: "Terms & Conditions", href: "/terms" },
 ];
 
-// add your real profile URLs; icons with an empty href are hidden
-const svg = {
-    width: 20,
-    height: 20,
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 1.75,
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-    "aria-hidden": true,
-} as const;
-
-const socials: { label: string; href: string; icon: ReactNode }[] = [
-    {
-        label: "Instagram",
-        href: "",
-        icon: (
-            <svg {...svg}>
-                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-            </svg>
-        ),
-    },
-    {
-        label: "Facebook",
-        href: "",
-        icon: (
-            <svg {...svg}>
-                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-            </svg>
-        ),
-    },
+// add your real profile URLs; entries with an empty href are hidden
+const socials = [
+    { title: "Instagram", href: "" },
+    { title: "Facebook", href: "" },
 ].filter((s) => s.href);
 
-function Column({ title, links }: { title: string; links: { title: string; href: string }[] }) {
+const labelClass =
+    "font-[family-name:var(--font-mono)] text-xs font-medium uppercase leading-[1.4] tracking-[0.04em] text-[#efece4]/60";
+
+const linkClass =
+    "font-[family-name:var(--font-sans)] text-[17px] font-medium leading-[1.3] tracking-[-0.01em] text-[#efece4] transition-colors hover:text-[#ff3d17]";
+
+function Column({
+                    title,
+                    links,
+                    external = false,
+                }: {
+    title: string;
+    links: { title: string; href: string }[];
+    external?: boolean;
+}) {
     return (
-        <div className="space-y-5">
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-                {title}
-            </h3>
-            <ul className="space-y-3">
+        <div className="flex flex-col gap-3">
+            <h3 className={labelClass}>{title}</h3>
+            <ul className="flex flex-col gap-2.5">
                 {links.map((l) => (
-                    <li key={l.href}>
-                        <Link
-                            href={l.href}
-                            className="text-sm text-foreground/70 transition-colors hover:text-foreground"
-                        >
-                            {l.title}
-                        </Link>
+                    <li key={l.href + l.title}>
+                        {external ? (
+                            <a
+                                href={l.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={linkClass}
+                            >
+                                {l.title}
+                            </a>
+                        ) : (
+                            <Link href={l.href} className={linkClass}>
+                                {l.title}
+                            </Link>
+                        )}
                     </li>
                 ))}
             </ul>
@@ -87,82 +70,71 @@ function Column({ title, links }: { title: string; links: { title: string; href:
     );
 }
 
-export default function Footer() {
-    const [year, setYear] = useState<number | null>(null);
-
-    useEffect(() => {
-        setYear(new Date().getFullYear());
-    }, []);
+export default async function Footer() {
+    await connection()
+    const year = new Date().getFullYear();
 
     return (
-        <footer className="border-t border-border/60 relative overflow-hidden bg-background text-foreground">
-            <div className="container mx-auto px-2 pt-20">
-                <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
-                    {/* brand */}
-                    <div className="space-y-6 sm:col-span-2 lg:col-span-1">
-                        <Link href="/" className="inline-flex items-baseline gap-2">
-                            <span className="text-2xl font-bold tracking-tight">Fruitfulness</span>
-                            <span className="text-sm text-muted-foreground">Travel</span>
-                        </Link>
-
-                        <p className="max-w-xs text-sm leading-relaxed text-foreground/70">
-                            From unforgettable wildlife safaris to relaxing coastal escapes, we create journeys
-                            that bring you closer to the beauty of East Africa.
+        <footer
+            className={`${display.variable} ${serif.variable} ${sans.variable} ${mono.variable} overflow-hidden bg-[#0d0d0b] text-[#efece4]`}
+        >
+            <div className="mx-auto flex container flex-col gap-9 px-5 pb-6 pt-10 min-[810px]:gap-12 min-[810px]:px-2 min-[810px]:pb-7 min-[810px]:pt-12 min-[1440px]:gap-[60px] min-[1440px]:px-2 min-[1440px]:pb-8 min-[1440px]:pt-[60px]">
+                {/* Columns */}
+                <div className="grid grid-cols-2 gap-x-6 gap-y-9 min-[810px]:grid-cols-4">
+                    <div className="col-span-2 flex flex-col gap-3 min-[810px]:col-span-1">
+                        <h3 className={labelClass}>Fruitfulness Travel</h3>
+                        <p className="max-w-[30ch] font-[family-name:var(--font-sans)] text-[17px] leading-[1.5] text-[#efece4]/70">
+                            Wildlife safaris and coastal escapes that bring you closer to
+                            the beauty of East Africa.
                         </p>
-
-                        {socials.length > 0 && (
-                            <div className="flex items-center gap-4">
-                                {socials.map((s) => (
-                                    <a
-                                        key={s.label}
-                                        href={s.href}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label={s.label}
-                                        className="text-foreground/50 transition-colors hover:text-foreground"
-                                    >
-                                        {s.icon}
-                                    </a>
-                                ))}
-                            </div>
-                        )}
                     </div>
 
                     <Column title="Explore" links={explore} />
                     <Column title="Destinations" links={destinations} />
-                    <Column title="Legal" links={legal} />
+                    {socials.length > 0 && (
+                        <Column title="Follow" links={socials} external />
+                    )}
                 </div>
 
-                <div className="mt-16 flex flex-col gap-4 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-                    <p>© {year} Fruitfulness Travel Limited. All rights reserved.</p>
-                    <Link className={'font-bold flex items-center gap-1 text-neutral-900'} href={'#'}>Build and launch modern apps <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></Link>
-                    <Link
-                        href="/enquire"
-                        className="group inline-flex items-center gap-1 text-sm font-medium text-foreground"
-                    >
-                        Plan your adventure
-                        <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </Link>
-                </div>
-            </div>
-
-            {/* landscape fades up into the page */}
-            <div
-                className="relative mt-12 h-56 md:h-80"
-                style={{
-                    maskImage: "linear-gradient(to bottom, transparent 0%, black 55%)",
-                    WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 55%)",
-                }}
-            >
-                <motion.div
-                    className="absolute inset-0"
-                    initial={{ scale: 1.12, opacity: 0 }}
-                    whileInView={{ scale: 1, opacity: 1 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 1.6, ease }}
+                {/* Wordmark */}
+                <p
+                    aria-hidden
+                    className="select-none whitespace-nowrap text-center font-[family-name:var(--font-display)] text-[16vw] font-black uppercase leading-[0.8] tracking-[-0.01em] min-[1440px]:text-[250px]"
                 >
-                    <Image src={FOOTER_IMAGE} alt="" fill sizes="100vw" className="object-cover" />
-                </motion.div>
+                    Fruitfulness
+                </p>
+
+                {/* Bottom row */}
+                <div className="flex flex-col gap-4 min-[810px]:flex-row min-[810px]:items-center min-[810px]:justify-between">
+                    <p className={labelClass}>© {year} Fruitfulness Travel Limited</p>
+
+                    <ul className="flex flex-wrap gap-x-6 gap-y-2">
+                        {legal.map((l) => (
+                            <li key={l.href}>
+                                <Link
+                                    href={l.href}
+                                    className={`${labelClass} transition-colors hover:text-[#efece4]`}
+                                >
+                                    {l.title}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+
+                    <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                        <Link
+                            href="/enquire"
+                            className="group inline-flex items-center gap-1 border-b border-[#efece4]/50 pb-0.5 font-[family-name:var(--font-sans)] text-base font-medium leading-[1.3] tracking-[-0.01em] transition-colors hover:border-[#efece4]"
+                        >
+                            Plan your adventure
+                            <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                        </Link>
+
+                        <Link href="#" className={`${labelClass} transition-colors hover:text-[#efece4]`}>
+                            Build and launch modern apps ↗
+                        </Link>
+                    </div>
+                </div>
             </div>
         </footer>
     );

@@ -1,4 +1,4 @@
-import Link from "next/link";;
+import Link from "next/link";
 import { getRelatedTours } from "@/lib/tours";
 import {TourCard} from "@/components/ui/tour-card";
 
