@@ -121,6 +121,28 @@ html {
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+/* globals.css */
+.admin-theme {
+  --background: #0d0d0b;
+  --foreground: #efece4;
+  --card: #22211e;
+  --card-foreground: #efece4;
+  --popover: #22211e;
+  --popover-foreground: #efece4;
+  --primary: #ff3d17;
+  --primary-foreground: #0d0d0b;
+  --secondary: #22211e;
+  --secondary-foreground: #efece4;
+  --muted: #22211e;
+  --muted-foreground: rgb(239 236 228 / 0.6);
+  --accent: #22211e;
+  --accent-foreground: #efece4;
+  --border: rgb(239 236 228 / 0.15);
+  --input: rgb(239 236 228 / 0.15);
+  --ring: #ff3d17;
+  --radius: 0.25rem;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

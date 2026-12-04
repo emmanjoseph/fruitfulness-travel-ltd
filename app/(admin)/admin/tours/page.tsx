@@ -71,11 +71,11 @@ const Page = async ({ searchParams }: Props) => {
     return (
         <div>
             <div className="py-7 flex items-center justify-between">
-                <h1 className="text-xl font-bold">Itineraries</h1>
+                <h1 className="text-xl font-bold text-gray-100">Itineraries</h1>
 
                 <Link href="/admin/tours/new" className="">
                     <Button asChild>
-                        <span>Add New Itinerary <Plus className="w-4 h-4 ml-2" /></span>
+                        <span className={'text-white'}>Add New Itinerary <Plus className="w-4 h-4 ml-2" /></span>
                     </Button>
                 </Link>
             </div>

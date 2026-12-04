@@ -2,12 +2,10 @@ import React, { useId } from "react"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
 import UpcomingTrips from "@/components/admin/upcoming-trips"
-// import TripsPanel from "@/components/admin/trips-panel"
-import {
-    ArrowUpRight, ArrowDownRight, CalendarCheck, Inbox, Map as MapIcon, Users, Wallet,
-} from "lucide-react"
-import TripsPanel from "@/components/admin/trips-panel";
-import RecentTripTable from "@/components/admin/recent-trip-table";
+import TripsPanel from "@/components/admin/trips-panel"
+import RecentTripTable from "@/components/admin/recent-trip-table"
+import { ArrowUpRight, ArrowDownRight } from "lucide-react"
+import { display, serif, sans, mono } from "@/lib/fonts"
 
 type Stat = {
     label: string
@@ -17,67 +15,51 @@ type Stat = {
     good: boolean
     trend: number[]
     href: string
-    icon: React.ComponentType<{ className?: string }>
-    tint: string
 }
 
 const stats: Stat[] = [
-    { label: "Total bookings", value: "128", delta: "+12%", up: true, good: true, trend: [4, 6, 5, 9, 8, 12, 14],
-        href: "/admin/bookings", icon: CalendarCheck, tint: "bg-violet-100 text-violet-600" },
-    { label: "New inquiries", value: "14", delta: "+3", up: true, good: true, trend: [2, 3, 2, 5, 4, 6, 7],
-        href: "/admin/inquiries", icon: Inbox, tint: "bg-sky-100 text-sky-600" },
-    { label: "Trips this month", value: "9", delta: "+1", up: true, good: true, trend: [3, 2, 4, 3, 5, 4, 6],
-        href: "/admin/trips", icon: MapIcon, tint: "bg-emerald-100 text-emerald-600" },
-    { label: "Avg. group size", value: "3.4", delta: "+0.2", up: true, good: true, trend: [3, 3, 4, 3, 3, 4, 4],
-        href: "/admin/bookings", icon: Users, tint: "bg-amber-100 text-amber-600" },
-    { label: "Pending deposits", value: "5", delta: "-2", up: false, good: true, trend: [8, 7, 7, 6, 6, 5, 5],
-        href: "/admin/bookings?status=pending-deposit", icon: Wallet, tint: "bg-rose-100 text-rose-600" },
+    { label: "Total bookings", value: "128", delta: "+12%", up: true, good: true, trend: [4, 6, 5, 9, 8, 12, 14], href: "/admin/bookings" },
+    { label: "New inquiries", value: "14", delta: "+3", up: true, good: true, trend: [2, 3, 2, 5, 4, 6, 7], href: "/admin/inquiries" },
+    { label: "Trips this month", value: "9", delta: "+1", up: true, good: true, trend: [3, 2, 4, 3, 5, 4, 6], href: "/admin/trips" },
+    { label: "Avg. group size", value: "3.4", delta: "+0.2", up: true, good: true, trend: [3, 3, 4, 3, 3, 4, 4], href: "/admin/bookings" },
+    { label: "Pending deposits", value: "5", delta: "-2", up: false, good: true, trend: [8, 7, 7, 6, 6, 5, 5], href: "/admin/bookings?status=pending-deposit" },
 ]
 
-const destinations = [
-    { name: "Maasai Mara", pct: 38, color: "#171717" },
-    { name: "Amboseli", pct: 22, color: "#8b5cf6" },
-    { name: "Tsavo", pct: 15, color: "#d946ef" },
-    { name: "Lake Nakuru", pct: 12, color: "#10b981" },
-    { name: "Diani", pct: 8, color: "#f59e0b" },
-    { name: "Other", pct: 5, color: "#d4d4d8" },
-]
+const label =
+    "font-[family-name:var(--font-mono)] text-xs font-medium uppercase leading-[1.4] tracking-[0.04em]"
 
-const monthly = [
-    { m: "Jun", v: 8 }, { m: "Jul", v: 16 }, { m: "Aug", v: 22 },
-    { m: "Sep", v: 18 }, { m: "Oct", v: 12 }, { m: "Nov", v: 9 },
-]
+const pad = (n: number) => String(n).padStart(2, "0")
 
-function KpiCard({ s, featured }: { s: Stat; featured?: boolean }) {
-    const Icon = s.icon
+function KpiCard({ s, index, featured }: { s: Stat; index: number; featured?: boolean }) {
     const Arrow = s.up ? ArrowUpRight : ArrowDownRight
     return (
         <Link
             href={s.href}
             aria-label={`${s.label}: ${s.value}, ${s.delta}. Open details`}
             className={cn(
-                "group flex flex-col gap-4 rounded-[28px] bg-card p-4 ring-1 ring-black/5",
-                "shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition duration-200",
-                "hover:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.18)] active:scale-[0.98]",
-                "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500",
-                "motion-reduce:transition-none motion-reduce:active:scale-100 bg-linear-90 from-gray-50",
-                featured && "col-span-2 2xl:col-span-1"
+                "group flex min-w-0 flex-col justify-between gap-6 border-b border-r border-[#efece4]/15 p-4 transition-colors min-[810px]:p-5",
+                "hover:bg-[#22211e]",
+                "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#ff3d17]",
+                featured && "col-span-2 xl:col-span-1"
             )}
         >
-            <div className="flex items-center gap-2.5">
-                <span className={cn("flex size-8 items-center justify-center rounded-[10px]", s.tint)}>
-                    <Icon className="size-4" />
-                </span>
-                <p className="flex-1 truncate text-[13px] font-medium text-muted-foreground">{s.label}</p>
-            </div>
+            <p className={cn(label, "text-[#efece4]/60")}>
+                ({pad(index + 1)}) — {s.label}
+            </p>
 
-            <div className="flex items-baseline justify-between gap-2">
-                <p className="text-[34px] font-semibold leading-none tracking-tight tabular-nums">{s.value}</p>
-                <span className={cn(
-                    "flex items-center text-xs font-semibold tabular-nums",
-                    s.good ? "text-emerald-600" : "text-rose-600"
-                )}>
-                    <Arrow className="size-3.5" aria-hidden />{s.delta}
+            <div className="flex items-end justify-between gap-2">
+                <p className="font-[family-name:var(--font-display)] text-[64px] font-black leading-[0.85] tracking-[-0.01em] tabular-nums">
+                    {s.value}
+                </p>
+                <span
+                    className={cn(
+                        label,
+                        "flex items-center pb-1 tabular-nums",
+                        s.good ? "text-[#efece4]" : "text-[#ff3d17]"
+                    )}
+                >
+                    <Arrow className="size-3.5" aria-hidden />
+                    {s.delta}
                 </span>
             </div>
 
@@ -94,6 +76,7 @@ function smoothPath(pts: [number, number][]) {
         return `${d} C${cx},${py} ${cx},${y} ${x},${y}`
     }, "")
 }
+
 function Sparkline({ data, good }: { data: number[]; good: boolean }) {
     const id = useId().replace(/[^a-zA-Z0-9]/g, "")
     const w = 100, h = 36
@@ -104,36 +87,59 @@ function Sparkline({ data, good }: { data: number[]; good: boolean }) {
     ])
     const line = smoothPath(pts)
     return (
-        <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" aria-hidden
-             className={cn("h-9 w-full", good ? "text-emerald-500" : "text-rose-500")}>
+        <svg
+            viewBox={`0 0 ${w} ${h}`}
+            preserveAspectRatio="none"
+            aria-hidden
+            className={cn("h-9 w-full", good ? "text-[#efece4]/70" : "text-[#ff3d17]")}
+        >
             <defs>
                 <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="currentColor" stopOpacity="0.16" />
+                    <stop offset="0%" stopColor="currentColor" stopOpacity="0.18" />
                     <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
                 </linearGradient>
             </defs>
             <path d={`${line} L${w},${h} L0,${h} Z`} fill={`url(#${id})`} />
-            <path d={line} fill="none" stroke="currentColor" strokeWidth={2}
-                  strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+            <path
+                d={line}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={1.5}
+                strokeLinecap="round"
+                vectorEffect="non-scaling-stroke"
+            />
         </svg>
     )
 }
 
 export default function Page() {
     return (
-        <div className="grid gap-4 xl:grid-cols-[1fr_360px]">
-            <div className="min-w-0 space-y-4">
-                <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
-                    {stats.map((s, i) => {
-                        const hero = i === 0
-                        return <KpiCard key={s.label} s={s} featured={hero} />
-                    })}
-                </div>
-                <RecentTripTable />
-                <TripsPanel />
+        <div
+            className={`${display.variable} ${serif.variable} ${sans.variable} ${mono.variable} flex flex-col gap-8 text-[#efece4]`}
+        >
+            {/* Header */}
+            <div className="flex flex-col gap-3">
+                <p className={cn(label, "text-[#efece4]/60")}>Admin — Fruitfulness Travel</p>
+                <h1 className="font-[family-name:var(--font-display)] text-[56px] font-black uppercase leading-[0.9] tracking-[-0.01em] min-[810px]:text-[84px]">
+                    Overview
+                </h1>
             </div>
 
-            <UpcomingTrips />
+            <div className="grid gap-8 xl:grid-cols-[1fr_360px]">
+                <div className="flex min-w-0 flex-col gap-8">
+                    {/* KPI strip */}
+                    <div className="grid grid-cols-2 border-l border-t border-[#efece4]/15 xl:grid-cols-5">
+                        {stats.map((s, i) => (
+                            <KpiCard key={s.label} s={s} index={i} featured={i === 0} />
+                        ))}
+                    </div>
+
+                    <RecentTripTable />
+                    <TripsPanel />
+                </div>
+
+                <UpcomingTrips />
+            </div>
         </div>
     )
 }

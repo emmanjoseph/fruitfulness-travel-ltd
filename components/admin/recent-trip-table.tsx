@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import {
     Table,
@@ -9,6 +9,7 @@ import {
     TableHeader,
     TableRow,
 } from "@/components/ui/table"
+import { display, serif, sans, mono } from "@/lib/fonts"
 
 type Itinerary = {
     slug: string
@@ -29,10 +30,11 @@ const itineraries: Itinerary[] = [
     { slug: "nakuru-weekend-2d", name: "Lake Nakuru Weekend", parks: "Nakuru", days: 2, bookings: 11, revenue: 210_000, status: "draft" },
 ]
 
+// same palette as the bookings panel: chalk = live, vermilion = needs attention, outline = not started
 const statusStyle: Record<Itinerary["status"], string> = {
-    active: "bg-emerald-100 text-emerald-700",
-    paused: "bg-amber-100 text-amber-700",
-    draft: "bg-neutral-100 text-neutral-600",
+    active: "bg-[#efece4] text-[#0d0d0b]",
+    paused: "bg-[#ff3d17] text-[#0d0d0b]",
+    draft: "border border-[#efece4]/40 text-[#efece4]",
 }
 
 const kes = new Intl.NumberFormat("en-KE", {
@@ -41,60 +43,91 @@ const kes = new Intl.NumberFormat("en-KE", {
     maximumFractionDigits: 0,
 })
 
-const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500"
+const label =
+    "font-[family-name:var(--font-mono)] text-xs font-medium uppercase leading-[1.4] tracking-[0.04em]"
+
+const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff3d17]"
 
 export default function RecentTripTable() {
     return (
         <section
             aria-labelledby="itineraries-title"
-            className="rounded-[35px] bg-card p-6 bg-linear-180 from-gray-100/60"
+            className={`${display.variable} ${serif.variable} ${sans.variable} ${mono.variable} flex flex-col gap-5 rounded-[4px] bg-[#22211e] p-5 text-[#efece4] min-[810px]:p-6`}
         >
             <header className="flex items-end justify-between gap-3">
-                <div>
-                    <h2 id="itineraries-title" className="text-lg font-semibold tracking-tight">Itineraries</h2>
-                    <p className="text-xs text-muted-foreground">Ranked by bookings · This year</p>
+                <div className="flex flex-col gap-2">
+                    <p className={cn(label, "text-[#efece4]/60")}>Ranked by bookings · This year</p>
+                    <h2
+                        id="itineraries-title"
+                        className="font-[family-name:var(--font-display)] text-[44px] font-black uppercase leading-[0.9] tracking-[-0.01em]"
+                    >
+                        Itineraries
+                    </h2>
                 </div>
                 <Link
                     href="/admin/itineraries"
-                    className={cn("flex items-center gap-1 rounded-md text-sm font-medium text-violet-600 hover:underline", focus)}
+                    className={cn(
+                        "inline-flex items-center gap-1 border-b border-[#efece4]/50 pb-0.5 font-[family-name:var(--font-sans)] text-base font-medium leading-[1.3] tracking-[-0.01em] transition-colors hover:border-[#efece4]",
+                        focus
+                    )}
                 >
-                    View all <ArrowRight className="size-4" aria-hidden />
+                    View all <ArrowUpRight className="size-4" aria-hidden />
                 </Link>
             </header>
 
-            <Table className="mt-3">
+            <Table>
                 <TableHeader>
-                    <TableRow className="hover:bg-transparent">
-                        <TableHead className="h-9 px-0 text-xs font-medium text-muted-foreground">Itinerary</TableHead>
-                        <TableHead className="hidden h-9 text-xs font-medium text-muted-foreground sm:table-cell">Duration</TableHead>
-                        <TableHead className="hidden h-9 text-xs font-medium text-muted-foreground md:table-cell">Status</TableHead>
-                        <TableHead className="h-9 text-right text-xs font-medium text-muted-foreground">Bookings</TableHead>
-                        <TableHead className="h-9 px-0 text-right text-xs font-medium text-muted-foreground">Revenue</TableHead>
+                    <TableRow className="border-[#efece4]/15 hover:bg-transparent">
+                        <TableHead className={cn(label, "h-9 px-0 text-[#efece4]/60")}>Itinerary</TableHead>
+                        <TableHead className={cn(label, "hidden h-9 text-[#efece4]/60 sm:table-cell")}>Duration</TableHead>
+                        <TableHead className={cn(label, "hidden h-9 text-[#efece4]/60 md:table-cell")}>Status</TableHead>
+                        <TableHead className={cn(label, "h-9 text-right text-[#efece4]/60")}>Bookings</TableHead>
+                        <TableHead className={cn(label, "h-9 px-0 text-right text-[#efece4]/60")}>Revenue</TableHead>
                     </TableRow>
                 </TableHeader>
 
                 <TableBody>
-                    {itineraries.map((it) => (
-                        <TableRow key={it.slug} className="border-black/5 hover:bg-muted/50">
-                            <TableCell className="px-0 py-3">
+                    {itineraries.map((it, i) => (
+                        <TableRow
+                            key={it.slug}
+                            className="border-[#efece4]/15 transition-colors hover:bg-[#efece4]/5"
+                        >
+                            <TableCell className="px-0 py-4">
                                 <Link
                                     href={`/admin/tours/${it.slug}`}
-                                    className={cn("block rounded-md", focus)}
+                                    className={cn("flex items-baseline gap-3 rounded-[2px]", focus)}
                                 >
-                                    <span className="block truncate text-sm font-medium">{it.name}</span>
-                                    <span className="block truncate text-xs text-muted-foreground">{it.parks}</span>
+                                    <span className={cn(label, "w-6 shrink-0 text-[#ff3d17]")}>
+                                        {String(i + 1).padStart(2, "0")}
+                                    </span>
+                                    <span className="min-w-0">
+                                        <span className="block truncate font-[family-name:var(--font-serif)] text-[24px] leading-[1.1] tracking-[-0.01em]">
+                                            {it.name}
+                                        </span>
+                                        <span className={cn(label, "block truncate text-[#efece4]/60")}>
+                                            {it.parks}
+                                        </span>
+                                    </span>
                                 </Link>
                             </TableCell>
-                            <TableCell className="hidden text-sm tabular-nums text-muted-foreground sm:table-cell">
+
+                            <TableCell className={cn(label, "hidden tabular-nums text-[#efece4]/60 sm:table-cell")}>
                                 {it.days} days
                             </TableCell>
+
                             <TableCell className="hidden md:table-cell">
-                                <span className={cn("rounded-full px-2.5 py-1 text-xs font-medium capitalize", statusStyle[it.status])}>
+                                <span className={cn(label, "inline-block rounded-full px-3 py-1.5", statusStyle[it.status])}>
                                     {it.status}
                                 </span>
                             </TableCell>
-                            <TableCell className="text-right text-sm font-semibold tabular-nums">{it.bookings}</TableCell>
-                            <TableCell className="px-0 text-right text-sm tabular-nums">{kes.format(it.revenue)}</TableCell>
+
+                            <TableCell className="text-right font-[family-name:var(--font-display)] text-[32px] font-black leading-none tabular-nums">
+                                {it.bookings}
+                            </TableCell>
+
+                            <TableCell className="px-0 text-right font-[family-name:var(--font-sans)] text-[15px] font-medium tabular-nums">
+                                {kes.format(it.revenue)}
+                            </TableCell>
                         </TableRow>
                     ))}
                 </TableBody>

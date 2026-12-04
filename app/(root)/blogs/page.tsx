@@ -9,6 +9,7 @@ import {ArrowUpRight} from "lucide-react";
 const label =
     "font-[family-name:var(--font-mono)] text-xs font-medium uppercase leading-[1.4] tracking-[0.04em]";
 
+// @ts-ignore
 export const metadata = {
     title: "Travel Stories & Guides",
     description: "Discover the stories behind every journey.",

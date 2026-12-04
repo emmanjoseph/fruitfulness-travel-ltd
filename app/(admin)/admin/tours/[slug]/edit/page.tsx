@@ -1,13 +1,12 @@
-// app/(admin)/admin/tours/[slug]/edit/page.tsx
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { getTour } from "@/lib/tours"
 import { parseDays, type TourFormValues } from "@/lib/tour-schema"
 import TourForm from "@/components/admin/tour-form"
-import {Suspense} from "react"; // adjust to wherever the form lives
+import {Suspense} from "react";
 
 type Props = { params: Promise<{ slug: string }> }
-
+export const instant = false
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { slug } = await params
     const tour = await getTour(slug)

@@ -59,7 +59,7 @@ const Page = () => {
             >
                 {/* (01) Talk to us */}
                 <section>
-                    <div className="mx-auto flex max-w-[1440px] flex-col gap-7 px-5 pb-16 pt-14 min-[810px]:gap-10 min-[810px]:px-8 min-[810px]:pb-[90px] min-[810px]:pt-[72px] min-[1440px]:gap-14 min-[1440px]:px-10 min-[1440px]:pb-[120px] min-[1440px]:pt-[90px]">
+                    <div className="mx-auto flex container flex-col gap-7 px-5 pb-16 pt-14 min-[810px]:gap-10 min-[810px]:px-8 min-[810px]:pb-[90px] min-[810px]:pt-[72px] min-[1440px]:gap-14 min-[1440px]:px-10 min-[1440px]:pb-[120px] min-[1440px]:pt-[90px]">
                         <p className={`${label} text-[#efece4]/60`}>(01) — Get in touch</p>
 
                         <h2 className="font-[family-name:var(--font-display)] text-[46px] font-black uppercase leading-[0.95] tracking-[-0.01em] min-[810px]:text-[82px] min-[810px]:leading-[0.9] min-[1440px]:text-[132px] min-[1440px]:leading-[0.88]">
@@ -69,9 +69,9 @@ const Page = () => {
                             </span>
                         </h2>
 
-                        <div className="grid gap-12 min-[810px]:grid-cols-[5fr_7fr] min-[810px]:gap-8 min-[1440px]:gap-24">
+                        <div className="grid md:grid-cols-5">
                             {/* Details */}
-                            <div className="grid grid-cols-2 content-start gap-x-6 gap-y-9 min-[810px]:self-start">
+                            <div className="md:col-span-2 grid grid-cols-2 content-start gap-x-6 gap-y-9 min-[810px]:self-start">
                                 {details.map((d) => (
                                     <div key={d.title} className="flex flex-col gap-3">
                                         <h3 className={`${label} text-[#efece4]/60`}>{d.title}</h3>
@@ -115,7 +115,7 @@ const Page = () => {
                             </div>
 
                             {/* Form */}
-                            <div className="rounded-[4px] bg-[#22211e] p-5 min-[810px]:p-8 min-[1440px]:p-12">
+                            <div className="md:col-span-3 p-5">
                                 <ContactForm />
                             </div>
                         </div>
@@ -139,7 +139,7 @@ const Page = () => {
                                         rasterUrl="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
                                     />
                                     <MapZoomControl position="bottom-4 right-4" />
-                                    <MapFullscreenControl position="top-4 right-4" />
+                                    {/*<MapFullscreenControl position="top-4 right-4" />*/}
                                     <MapLocateControl position="bottom-4 right-16" />
 
                                     <MapMarker position={OFFICE}>
