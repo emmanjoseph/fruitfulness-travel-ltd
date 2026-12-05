@@ -2,7 +2,7 @@ import React, { Suspense } from "react";
 import { listTours, listTags } from "@/lib/tours";
 import PageHero from "@/components/pages-hero";
 import {TourCard} from "@/components/ui/tour-card";
-import {SortByTags} from "@/components/ui/sort-by-tags";
+import {PaginationControls, SortByTags} from "@/components/ui/sort-by-tags";
 import {SortSelect} from "@/components/ui/sort-select";
 import LineTextReveal from "@/components/line-text-reveal";
 import FaqSection from "@/components/sections/faq-section";
@@ -49,15 +49,17 @@ async function Results({ searchParams }: Props) {
 
     return (
         <>
-            <div className="grid gap-7 md:grid-cols-3 lg:grid-cols-4">
+            <div className="grid gap-y-11 min-[810px]:grid-cols-4 min-[810px]:gap-x-5 min-[810px]:gap-y-14 min-[1440px]:gap-x-6 min-[1440px]:gap-y-[72px]">
                 {tours.map((t) => (
                     <TourCard key={t.$id} tour={t} />
                 ))}
             </div>
 
-            <p className="text-center text-sm text-muted-foreground">
+            <p className="text-center mt-5 font-semibold text-sm text-muted-foreground">
                 Showing {tours.length} of {total} tours
             </p>
+
+            <PaginationControls currentPage={currentPage} totalPages={totalPages}/>
         </>
     );
 }
@@ -107,6 +109,7 @@ const Page = ({ searchParams }: Props) => {
                 <Suspense fallback={<p>Loading tours…</p>}>
                     <Results searchParams={searchParams} />
                 </Suspense>
+
             </div>
 
             <FaqSection/>

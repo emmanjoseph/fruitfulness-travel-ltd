@@ -94,7 +94,7 @@ function Media({
                 width={700}
                 height={900}
                 sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 100vw"
-                className="aspect-[4/5] w-full object-cover transition duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                className="aspect-square w-full object-cover transition duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
 
             {/* legibility for the location strip */}
@@ -183,7 +183,7 @@ export function TourCard({ tour }: { tour: Tour }) {
     return (
         <Link
             href={`/tours/${tour.slug}`}
-            className="group block space-y-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF3D17]"
+            className="group min-w-0 block space-y-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF3D17]"
         >
             <Media tour={tour} alt={tour.name} theme={light} />
             <Body tour={tour} title={tour.name} theme={light} />
@@ -204,7 +204,7 @@ export function AdminTourCard({
     const editHref = `/admin/tours/${tour.slug}/edit`;
 
     return (
-        <div className="group relative space-y-4">
+        <div className="min-w-0 group relative space-y-4">
             <Media
                 tour={tour}
                 alt=""

@@ -8,18 +8,16 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 type TagCount = { tag: string; count: number };
 
-const VISIBLE = 12;
+const VISIBLE = 50;
 
-/* Louver: pills are 40px radius, hairline border, Geist Mono label,
-   one vermilion accent for the active state. Fonts come from lib/fonts.ts variables. */
 const mono = "font-[family-name:var(--font-mono)]";
 const sans = "font-[family-name:var(--font-sans)]";
 
 const chip =
     `${mono} shrink-0 whitespace-nowrap cursor-pointer flex items-center gap-2 rounded-[40px] border px-4 py-2.5 text-xs font-medium uppercase tracking-[0.04em] transition active:scale-95`;
 const chipIdle =
-    "bg-muted border-gray-200 bg-transparent text-gray-500 hover:border-gray-600 hover:text-gray-600";
-const chipActive = "border-[#FF3D17] bg-[#FF3D17] text-white";
+    "bg-red border-gray-200 bg-transparent text-gray-500 hover:border-gray-600 hover:text-gray-600";
+const chipActive = "border-gray-100 bg-black text-white font-semibold";
 
 export function SortByTags({ tags }: { tags: TagCount[] }) {
     const router = useRouter();
@@ -127,7 +125,7 @@ export function PaginationControls({
                 Previous
             </Button>
 
-            <span className={`${sans} text-sm text-[rgba(239,236,228,0.6)]`}>
+            <span className={`${sans} text-sm text-gray-500 font-semibold`}>
                 Page {currentPage} of {totalPages}
             </span>
 
