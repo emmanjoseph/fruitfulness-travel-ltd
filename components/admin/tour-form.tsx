@@ -206,24 +206,32 @@ export default function TourForm({
                     <FormRow {...row} name="name" label="Tour name" placeholder="Mount Kenya Expedition" required />
                     <FormRow {...row} name="slug" label="Slug" placeholder="Optional, generated from the name" />
                     <FormRow {...row} name="type" label="Type" placeholder="adventure" required />
-                    <FormRow {...row} name="price" label="Price (USD)" placeholder="2500" required numeric />
                     <FormRow {...row} name="duration" label="Duration" placeholder="7 Days / 6 Nights" />
-                    <FormRow {...row} name="transport" label="Transport" placeholder="4x4 Safari Vehicle" />
+
                 </Section>
 
-                <Section title="(02) — Description">
+                <Section
+                    title="(02) — Transport & pricing"
+                    footer="Price is per person for the whole tour. Leave a price empty to not offer that tier. “From” on cards is the lowest price."
+                >
+                    <FormRow {...row} name="transport_tiers.budget.vehicle" label="Budget · Vehicle" placeholder="Safari van" />
+                    <FormRow {...row} name="transport_tiers.budget.price" label="Budget · Price per person (USD)" placeholder="1800" numeric />
+                    <FormRow {...row} name="transport_tiers.luxury.vehicle" label="Luxury · Vehicle" placeholder="Land Cruiser 4x4" />
+                    <FormRow {...row} name="transport_tiers.luxury.price" label="Luxury · Price per person (USD)" placeholder="2600" numeric />
+                </Section>
+
+                <Section title="(03) — Description">
                     <FormRow {...row} name="summary" label="Summary" placeholder="Shown on tour cards." rows={3} />
                     <FormRow {...row} name="overview" label="Overview" placeholder="What makes this journey special." rows={6} required />
                 </Section>
-
-                <Section title="(03) — Media" footer="One image per line in Gallery">
+                <Section title="(04) — Media" footer="One image per line in Gallery">
                     <FormRow {...row} name="cover_image" label="Cover image" placeholder="File ID or URL" required />
                     <FormRow {...row} name="gallery" label="Gallery" placeholder={"image-1\nimage-2"} rows={4} />
                 </Section>
 
                 <DailyProgram control={control} />
 
-                <Section title="(05) — Details" footer="One item per line in every field">
+                <Section title="(06) — Details" footer="One item per line in every field">
                     <FormRow {...row} name="highlights" label="Highlights" placeholder={"Wildlife encounters\nMountain landscapes"} rows={3} />
                     <FormRow {...row} name="tags" label="Tags" placeholder={"Safari\nAdventure"} rows={3} />
                     <FormRow {...row} name="inclusions" label="Included" placeholder={"Accommodation\nTransport\nProfessional guide"} rows={3} />
@@ -281,7 +289,7 @@ function DailyProgram({ control }: { control: Control<TourFormValues> }) {
     return (
         <FieldSet className="gap-2">
             <FieldLegend variant="label" className={cn(label, "mb-0 px-1 text-[#efece4]/60")}>
-                (04) — Daily itinerary
+                (05) — Daily itinerary
             </FieldLegend>
 
             {fields.length === 0 && (

@@ -4,7 +4,13 @@
 import { updateTag } from "next/cache"
 import { redirect } from "next/navigation"
 import { Client, TablesDB, ID, Query } from "node-appwrite"
-import { tourSchema, type TourFormValues } from "@/lib/tour-schema"
+import {
+    tourSchema,
+    storedTiers,
+    fromPrice,
+    transportSummary,
+    type TourFormValues,
+} from "@/lib/tour-schema"
 
 const client = new Client()
     .setEndpoint(process.env.APPWRITE_ENDPOINT!)
@@ -37,16 +43,19 @@ export async function saveTour(input: TourFormValues, rowId?: string): Promise<S
     const slug = slugify(d.slug || d.name)
     if (!slug) return { error: { name: ["Name must contain letters or numbers."] } }
 
+    const tiers = storedTiers(d.transport_tiers)
+
     const data = {
         name: d.name,
         slug,
         overview: d.overview,
         summary: d.summary,
         type: d.type,
-        price: Number(d.price),
+        price: fromPrice(tiers),
         cover_image: d.cover_image,
         duration: d.duration,
-        transport: d.transport,
+        transport: transportSummary(tiers),
+        transport_tiers: JSON.stringify(tiers),
         daily_programs: JSON.stringify(d.daily_programs.map((p, i) => ({ day: i + 1, ...p }))),
         gallery: lines(d.gallery),
         highlights: lines(d.highlights),
@@ -71,6 +80,7 @@ export async function saveTour(input: TourFormValues, rowId?: string): Promise<S
         if (rowId) await tablesDB.updateRow({ databaseId, tableId, rowId, data })
         else await tablesDB.createRow({ databaseId, tableId, rowId: ID.unique(), data: { ...data, views: 0 } })
     } catch (e) {
+        console.error("saveTour failed:", e)
         return { formError: e instanceof Error ? e.message : "Couldn't save the itinerary. Try again." }
     }
 

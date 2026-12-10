@@ -7,6 +7,9 @@ const partnerships = [
     { name: "Safari Bookings", imgUrl: "/safari_booking.png", href: "" },
     { name: "Tourism Regulatory Authority", imgUrl: "/tra.png", href: "" },
     { name: "Tripadvisor", imgUrl: "/trip_advisor.png", href: "" },
+    { name: "Get your guide", imgUrl: "/getyourguide-com.svg", href: "" },
+    { name: "Booking.com", imgUrl: "/booking-com.svg", href: "" },
+    { name: "Magical Kenya", imgUrl: "/magical-kenya.png", href: "" },
 ];
 
 const cell =

@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { getTour } from "@/lib/tours"
-import { parseDays, type TourFormValues } from "@/lib/tour-schema"
+import {parseDays, parseTiers, type TourFormValues} from "@/lib/tour-schema"
 import TourForm from "@/components/admin/tour-form"
 import {Suspense} from "react";
 
@@ -24,9 +24,8 @@ export default async function EditTourPage({ params }: Props) {
         name: tour.name ?? "",
         slug: tour.slug ?? "",
         type: tour.type ?? "",
-        price: String(tour.price ?? ""),
         duration: tour.duration ?? "",
-        transport: tour.transport ?? "",
+        transport_tiers: parseTiers(tour.transport_tiers, tour.price, tour.transport),
         summary: tour.summary ?? "",
         overview: tour.overview ?? "",
         cover_image: tour.cover_image ?? "",
