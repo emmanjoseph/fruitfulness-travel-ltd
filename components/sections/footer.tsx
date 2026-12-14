@@ -26,7 +26,7 @@ const legal = [
 const socials = [
     { title: "Instagram", href: "" },
     { title: "Facebook", href: "" },
-].filter((s) => s.href);
+]
 
 const labelClass =
     "font-[family-name:var(--font-mono)] text-xs font-medium uppercase leading-[1.4] tracking-[0.04em] text-[#efece4]/60";
@@ -91,9 +91,8 @@ export default async function Footer() {
 
                     <Column title="Explore" links={explore} />
                     <Column title="Destinations" links={destinations} />
-                    {socials.length > 0 && (
-                        <Column title="Follow" links={socials} external />
-                    )}
+                    <Column title="Follow" links={socials} external />
+
                 </div>
 
                 {/* Wordmark */}

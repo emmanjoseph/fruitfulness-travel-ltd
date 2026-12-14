@@ -12,17 +12,15 @@ import TourFacts, { Effort } from "@/components/tour-facts";
 import DayByDay, { type Day } from "@/components/day-by-day";
 import StickyBookingBar from "@/components/sticky-booking-bar";
 import RelatedJourneys from "@/components/sections/related-journeys";
+import { parseStoredTiers, TIER_KEYS } from "@/lib/tour-schema";
 
 type Props = { params: Promise<{ slug: string }> };
-
-/* Louver, light edition
-   Hero stays dark. Below it the page is chalk paper (#EFECE4) with ink text (#0D0D0B),
-   vermilion #FF3D17 as the single accent, ink hairlines. One dark block (booking) for contrast.
-   Fonts come from lib/fonts.ts variables. Radius: 4px cards/images, 40px pills. */
 const fDisplay = "font-[family-name:var(--font-display)]";
 const fSerif = "font-[family-name:var(--font-serif)]";
 const fSans = "font-[family-name:var(--font-sans)]";
 const fMono = "font-[family-name:var(--font-mono)]";
+
+const TIER_LABEL = { budget: "Budget", luxury: "Luxury" } as const;
 
 const hairline = "border-[rgba(13,13,11,0.16)]";
 const caption = `${fMono} text-xs font-medium uppercase tracking-[0.04em] text-[rgba(13,13,11,0.6)]`;
@@ -113,6 +111,15 @@ async function TourContent({ params }: Props) {
         .map((g) => imageUrl(g as string, 600));
     const photos: string[] = (tour.gallery ?? []).filter((g: string) => g !== tour.cover_image).slice(0, 5);
 
+    const stored = parseStoredTiers(tour.transport_tiers);
+    const tierList = TIER_KEYS.filter((k) => stored[k]).map((k) => ({
+        key: k,
+        label: TIER_LABEL[k],
+        vehicle: stored[k]!.vehicle,
+        price: stored[k]!.price,
+    }));
+    const lowest = tierList.length ? Math.min(...tierList.map((t) => t.price)) : null;
+
     return (
         <main className="bg-[#EFECE4] text-[#0D0D0B] [counter-reset:section]">
             {/* hero stays dark */}
@@ -131,6 +138,11 @@ async function TourContent({ params }: Props) {
                 <HeroButton href="#itinerary" variant="light">
                     See itinerary
                 </HeroButton>
+                {tierList.length > 1 && (
+                    <HeroButton href="#pricing" variant="light">
+                        Pricing
+                    </HeroButton>
+                )}
             </TourHero>
 
             <TourFacts
@@ -232,6 +244,49 @@ async function TourContent({ params }: Props) {
                 </Section>
             )}
 
+            {tierList.length > 0 && (
+                <Section label="Pricing" id="pricing">
+                    <div className="space-y-6">
+                        <p className={`${body} max-w-xl`}>
+                            Prices are per person for the whole tour. The options differ by vehicle only.
+                        </p>
+
+                        <ul>
+                            {tierList.map((t, i) => (
+                                <li
+                                    key={t.key}
+                                    className={`grid items-center gap-x-8 gap-y-4 border-t ${hairline} py-6 last:border-b sm:grid-cols-[1fr_auto_auto]`}
+                                >
+                                    <div className="space-y-2">
+                                        <p className={caption}>
+                                            ({String(i + 1).padStart(2, "0")}) {t.label}
+                                            {tierList.length > 1 && t.price === lowest && " · From"}
+                                        </p>
+                                        <p className={`${fSerif} text-[32px] leading-[1.08] tracking-[-0.01em]`}>
+                                            {t.vehicle}
+                                        </p>
+                                    </div>
+
+                                    <p className={`${fDisplay} text-[56px] font-black leading-[0.85] tabular-nums`}>
+                                        {usd.format(t.price)}
+                                        <span className={`${fMono} ml-2 align-top text-xs font-medium tracking-[0.04em] text-[#FF3D17]`}>
+                                PP
+                            </span>
+                                    </p>
+
+                                    <Link
+                                        href={`${enquire}&tier=${t.key}`}
+                                        className={`${fSans} inline-flex h-11 w-fit items-center gap-1 rounded-full border border-[rgba(13,13,11,0.25)] px-5 text-sm font-medium transition hover:bg-[#0D0D0B] hover:text-[#EFECE4] active:scale-95`}
+                                    >
+                                        Enquire <ArrowUpRight size={16} />
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </Section>
+            )}
+
             <Section label="What's included">
                 <div className="grid gap-10 sm:grid-cols-2 sm:gap-12">
                     {tour.inclusions?.length > 0 && (
@@ -249,10 +304,10 @@ async function TourContent({ params }: Props) {
                 </div>
             </Section>
 
-            {(tour.transport || accommodation.length > 0) && (
+            {((tour.transport && tierList.length === 0) || accommodation.length > 0) && (
                 <Section label="Good to know">
                     <dl className="grid gap-10 sm:grid-cols-2 sm:gap-12">
-                        {tour.transport && (
+                        {tour.transport && tierList.length === 0 && (
                             <div className="space-y-3">
                                 <dt className={caption}>Getting around</dt>
                                 <dd className={`${fSerif} text-[32px] leading-[1.08] tracking-[-0.01em]`}>{tour.transport}</dd>

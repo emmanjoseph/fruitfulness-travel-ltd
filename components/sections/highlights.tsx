@@ -38,7 +38,7 @@ const line =
 export default function TravelIntro() {
     return (
         <section
-            className={`${display.variable} ${serif.variable} ${sans.variable} ${mono.variable} bg-[#0D0D0B] text-[#efece4]`}
+            className={`${display.variable} ${serif.variable} ${sans.variable} ${mono.variable} bg-[#0d0d0b] text-[#efece4]`}
         >
             <div className="mx-auto flex container flex-col gap-7 px-2 pb-16 pt-14 min-[810px]:gap-9 min-[810px]:px-2 min-[810px]:pb-[90px] min-[810px]:pt-[72px] min-[1440px]:gap-12  min-[1440px]:pb-[110px] min-[1440px]:pt-[90px]">
                 {/* Label row */}

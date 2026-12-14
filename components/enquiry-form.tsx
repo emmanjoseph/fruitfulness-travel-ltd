@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import { submitEnquiry, type EnquiryState } from "@/app/enquiry/actions";
+import {Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue} from "@/components/ui/select";
 
 const input =
     "w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/40 focus:border-white/60";
@@ -55,14 +56,28 @@ export default function EnquiryForm({
             <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px]" />
 
             <Field id="tour" label="Tour">
-                <select id="tour" name="tour" defaultValue={v.tour ?? defaultTour ?? ""} className={input}>
-                    <option value="" className="text-black">Not sure yet, help me choose</option>
-                    {tours.map((t) => (
-                        <option key={t.slug} value={t.slug} className="text-black">
-                            {t.name}
-                        </option>
-                    ))}
-                </select>
+                <Select
+                    name="tour"
+                    defaultValue={v.tour ?? defaultTour ?? ""}
+                >
+                    <SelectTrigger id="tour" className={input}>
+                        <SelectValue placeholder="Select a tour" />
+                    </SelectTrigger>
+
+                    <SelectContent>
+                        <SelectGroup>
+                            <SelectItem value="not-sure">
+                                Not sure yet, help me choose
+                            </SelectItem>
+
+                            {tours.map((t) => (
+                                <SelectItem key={t.slug} value={t.slug}>
+                                    {t.name}
+                                </SelectItem>
+                            ))}
+                        </SelectGroup>
+                    </SelectContent>
+                </Select>
             </Field>
 
             <div className="grid gap-6 sm:grid-cols-2">

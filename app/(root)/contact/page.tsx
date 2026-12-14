@@ -4,7 +4,6 @@ import PageHero from "@/components/pages-hero";
 import ContactForm from "@/components/contact-form";
 import {
     Map,
-    MapFullscreenControl,
     MapLocateControl,
     MapMarker,
     MapPopup,
@@ -87,8 +86,8 @@ const Page = () => {
 
                                 <div className="flex flex-col gap-3">
                                     <h3 className={`${label} text-[#efece4]/60`}>Phone</h3>
-                                    <a href="tel:+254700000000" className={link}>
-                                        +254 700 000 000
+                                    <a href="tel:+254769322991" className={link}>
+                                        +254 769 322991
                                     </a>
                                 </div>
 
@@ -161,7 +160,7 @@ const Page = () => {
 
                                                 <ul className="flex flex-col gap-1 border-t border-[#efece4]/15 pt-4 font-[family-name:var(--font-sans)] text-sm text-[#efece4]/80">
                                                     <li>Mon – Sat: 8:00 AM – 6:00 PM (EAT)</li>
-                                                    <li>+254 700 000 000</li>
+                                                    <li>+254 769 322991</li>
                                                     <li>info@fruitfulnesstravel.com</li>
                                                 </ul>
 

@@ -13,7 +13,7 @@ const tourTypes = [
     {
         text: "Mountains",
         link: "/tours?type=mountains",
-        marquee: "Kilimanjaro · Mt Kenya · Rwenzori · Aberdares",
+        marquee: "Kilimanjaro · Mt Kenya · Aberdares",
         meta: "2 tours",
         image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&auto=format&fit=crop&q=60",
     },
@@ -48,7 +48,7 @@ export default function TourTypes() {
                 <div className="flex flex-col gap-6 min-[810px]:flex-row min-[810px]:items-end min-[810px]:justify-between">
                     <h2 className="font-[family-name:var(--font-display)] text-[46px] font-black uppercase leading-[0.95] tracking-[-0.01em] min-[810px]:text-[82px] min-[810px]:leading-[0.9] min-[1440px]:text-[132px] min-[1440px]:leading-[0.88]">
                         Pick your kind of{" "}
-                        <span className="font-[family-name:var(--font-serif)] text-[48px] font-normal normal-case italic leading-[0.95] text-[#80FF00] underline decoration-[0.04em] underline-offset-[0.08em] min-[810px]:text-[86px] min-[810px]:leading-[0.92] min-[1440px]:text-[136px] min-[1440px]:leading-[0.9]">
+                        <span className="font-[family-name:var(--font-serif)] text-[48px] font-normal normal-case italic leading-[0.95] text-[#FF3D17] underline decoration-[0.04em] underline-offset-[0.08em] min-[810px]:text-[86px] min-[810px]:leading-[0.92] min-[1440px]:text-[136px] min-[1440px]:leading-[0.9]">
                             wild.
                         </span>
                     </h2>
@@ -69,7 +69,7 @@ export default function TourTypes() {
                         followCursor={0.4}
                         textColor="#efece4"
                         bgColor="#0d0d0b"
-                        marqueeBgColor="#80FF00"
+                        marqueeBgColor="#FF3D17"
                         marqueeTextColor="#0d0d0b"
                         direction="alternate"
                         duration={0.45}

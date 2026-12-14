@@ -7,6 +7,7 @@ import FaqSection from "@/components/sections/faq-section";
 import ContactCta from "@/components/sections/partners";
 import TravelHighlights from "@/components/sections/highlights";
 import Partners from "@/components/sections/partners";
+import {WhatsAppButton} from "@/components/whatsapp-button";
 
 export default function Home() {
   return (
@@ -19,6 +20,7 @@ export default function Home() {
         <Partners/>
         <Testimonials/>
         <Cta/>
+        <WhatsAppButton />
     </div>
   );
 }

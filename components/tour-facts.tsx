@@ -18,7 +18,7 @@ export function Effort({ level }: { level: number }) {
 export default function TourFacts({ items }: { items: Fact[] }) {
     const facts = items.filter((f) => f.value || f.node);
     return (
-        <section className={'bg-black text-neutral-300'}>
+        <section className={'bg-[#0d0d0b] text-neutral-300'}>
             <section className="container mx-auto">
                 <dl className="grid grid-cols-2 gap-x-6 gap-y-8 border-b border-border/80 py-10 md:grid-cols-3 lg:grid-cols-[repeat(auto-fit,minmax(150px,1fr))]">
                     {facts.map((f) => (

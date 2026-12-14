@@ -21,7 +21,7 @@ const headline = [
     "Experience.",
     <>
         Great{" "}
-        <span className="font-[family-name:var(--font-serif)] text-[1.03em] font-normal normal-case italic leading-[0.9] text-[#80FF00]">
+        <span className="font-[family-name:var(--font-serif)] text-[1.03em] font-normal normal-case italic leading-[0.9] text-[#FF3D17]">
             safaris.
         </span>
     </>,
@@ -159,7 +159,7 @@ export default function Hero() {
                             {active && (
                                 <motion.span
                                     key={`bar-${i}`}
-                                    className="absolute left-0 top-0 h-0.5 bg-[#80FF00]"
+                                    className="absolute left-0 top-0 h-0.5 bg-[#FF3D17]"
                                     initial={{ width: "0%" }}
                                     animate={{ width: "100%" }}
                                     transition={{ duration: DURATION / 1000, ease: "linear" }}

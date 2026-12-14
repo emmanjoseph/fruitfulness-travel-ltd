@@ -7,13 +7,16 @@ import { imageUrl } from "@/lib/images";
 import PageHero from "@/components/pages-hero";
 import EnquiryForm from "@/components/enquiry-form";
 import {display, mono, sans, serif} from "@/lib/fonts";
+import { parseStoredTiers, TIER_KEYS } from "@/lib/tour-schema";
+
+const TIER_LABEL = { budget: "Budget", luxury: "Luxury" } as const;
 
 export const metadata: Metadata = {
     title: "Enquire",
     robots: { index: false, follow: true }, // the ?tour= variants shouldn't compete in search
 };
 
-type Props = { searchParams: Promise<{ tour?: string | string[] }> };
+type Props = { searchParams: Promise<{ tour?: string | string[]; tier?: string | string[] }> }
 
 const FALLBACK_IMAGE =
     "https://images.unsplash.com/photo-1620896712848-d05411ec91ec?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D";
@@ -21,13 +24,27 @@ const FALLBACK_IMAGE =
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
 async function EnquireContent({ searchParams }: Props) {
-    const { tour } = await searchParams;
+    const { tour,tier } = await searchParams;
     const slug = Array.isArray(tour) ? tour[0] : tour;
+    const tierParam = Array.isArray(tier) ? tier[0] : tier;
 
     const [selected, all] = await Promise.all([
         slug ? getTour(slug) : null,
         listTours({ sort: "name-asc" }),
     ]);
+
+    const stored = parseStoredTiers(selected?.transport_tiers);
+    const tierList = TIER_KEYS.filter((k) => stored[k]).map((k) => ({
+        key: k,
+        label: TIER_LABEL[k],
+        vehicle: stored[k]!.vehicle,
+        price: stored[k]!.price,
+    }));
+
+    const activeTier =
+        tierList.find((t) => t.key === tierParam) ??
+        [...tierList].sort((a, b) => a.price - b.price)[0];
+
 
     return (
         <>
@@ -35,7 +52,7 @@ async function EnquireContent({ searchParams }: Props) {
             <div className="relative">
                 <PageHero
                     className="h-screen"
-                    title="Enquire"
+                    title="Enquire Tour"
                     image={selected ? imageUrl(selected.cover_image, 2000) : FALLBACK_IMAGE}
                     statement={
                         selected
@@ -54,7 +71,7 @@ async function EnquireContent({ searchParams }: Props) {
             <div
                 className={`${display.variable} ${serif.variable} ${sans.variable} ${mono.variable} bg-[#0d0d0b] text-[#efece4]`}
             >
-                <div className="mx-auto flex max-w-[1440px] flex-col gap-7 px-5 py-16 min-[810px]:gap-10 min-[810px]:px-8 min-[810px]:py-[90px] min-[1440px]:gap-14 min-[1440px]:px-10 min-[1440px]:py-[120px]">
+                <div className="mx-auto flex container flex-col gap-7 px-5 py-16 min-[810px]:gap-10 min-[810px]:px-8 min-[810px]:py-[90px] min-[1440px]:gap-14 min-[1440px]:px-10 min-[1440px]:py-[120px]">
                     <p className="font-[family-name:var(--font-mono)] text-xs font-medium uppercase leading-[1.4] tracking-[0.04em] text-[#efece4]/60">
                         (01) — Enquire
                     </p>

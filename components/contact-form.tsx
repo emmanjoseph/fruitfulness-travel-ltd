@@ -19,8 +19,8 @@ const info = [
         title: "Speak with us",
         description: "Connect directly with our dedicated East Africa travel specialists.",
         meta: "Mon – Sat",
-        label: "+254 700 000 000",
-        href: "tel:+254700000000",
+        label: "+254 769 322991",
+        href: "tel:+254769322991",
         external: false,
     },
     {

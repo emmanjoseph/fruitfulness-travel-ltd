@@ -4,7 +4,6 @@ import PageHero from "@/components/pages-hero";
 import {TourCard} from "@/components/ui/tour-card";
 import {PaginationControls, SortByTags} from "@/components/ui/sort-by-tags";
 import {SortSelect} from "@/components/ui/sort-select";
-import LineTextReveal from "@/components/line-text-reveal";
 import FaqSection from "@/components/sections/faq-section";
 
 type Props = {
@@ -91,7 +90,6 @@ const Page = ({ searchParams }: Props) => {
             <div className="container mx-auto px-2 py-20">
                 <Suspense>
                     <div className="flex flex-col gap-4 pb-10 scroll-fade-b">
-                       <LineTextReveal text={'Small-group tours and tailor-made trips'} className={'text-4xl font-bold max-w-sm'}/>
 
                         <div className="flex items-center justify-between">
                             <Suspense>

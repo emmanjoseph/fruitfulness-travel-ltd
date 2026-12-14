@@ -28,11 +28,10 @@ const CTA_HREF = "/enquire"; // change if "Reserve a tour" should go elsewhere
 function Logo({ className = "" }: { className?: string }) {
     return (
         <span className={`flex items-baseline gap-1.5 ${className}`}>
-            <PalmtreeIcon size={17} className="self-center text-[#80FF00]" />
-            <span className={`${fDisplay} text-[20px] font-black uppercase leading-none tracking-[-0.01em]`}>
+            <span className={`text-[20px] font-black  leading-none tracking-[-0.01em]`}>
                 Fruitfulness
             </span>
-            <span className={`${fSerif} text-[19px] italic leading-none text-[#80FF00]`}>travel</span>
+            <span className={`${fSerif} text-[19px] italic leading-none text-[#FF3D17]`}>travel</span>
         </span>
     );
 }
@@ -75,7 +74,7 @@ const Navbar = () => {
     return (
         <>
             <header
-                className={`absolute inset-x-0 top-0 z-20 flex h-[62px] items-stretch border-b ${hairline} bg-[#0D0D0B]/30 text-[#EFECE4] backdrop-blur-md md:h-[72px]`}
+                className={`relative flex h-[62px] w-full items-stretch border-b ${hairline} bg-[#0D0D0B]/30 text-[#EFECE4] backdrop-blur-md md:h-[72px]`}
             >
                 <Link href="/" aria-label="Fruitfulness Travel, home" className={`flex items-center border-r ${hairline} px-5 md:px-10 lg:px-14`}>
                     <Logo />
@@ -108,7 +107,7 @@ const Navbar = () => {
                 <div className={`hidden items-center border-l ${hairline} px-6 md:flex`}>
                     <Link
                         href={CTA_HREF}
-                        className={`${fSans} group inline-flex items-center gap-1.5 rounded-[40px] bg-[#80FF00] px-5 py-2.5 text-sm font-medium tracking-[-0.01em] text-[#0D0D0B] transition-colors hover:bg-[#C92A0C]`}
+                        className={`${fSans} group inline-flex items-center gap-1.5 rounded-[40px] bg-[#FF3D17] px-5 py-2.5 text-sm font-medium tracking-[-0.01em] text-white transition-colors hover:bg-[#C92A0C]`}
                     >
                         Reserve a tour
                         <ArrowUpRight size={15} className="transition-transform duration-300 group-hover:rotate-45" />
@@ -201,7 +200,7 @@ const Navbar = () => {
                         >
                             <Link
                                 href={CTA_HREF}
-                                className={`${fSans} flex items-center justify-center gap-1.5 rounded-[40px] bg-[#FF3D17] px-6 py-3.5 text-base font-medium tracking-[-0.01em] text-[#0D0D0B] transition-colors hover:bg-[#C92A0C]`}
+                                className={`${fSans} flex items-center justify-center gap-1.5 rounded-[40px] text-white bg-[#FF3D17] px-6 py-3.5 text-base font-medium tracking-[-0.01em] transition-colors hover:bg-[#C92A0C]`}
                             >
                                 Reserve a tour <ArrowUpRight size={16} />
                             </Link>

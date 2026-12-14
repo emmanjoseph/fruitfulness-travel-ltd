@@ -14,6 +14,10 @@ type Testimonial = {
     tour?: string;
     rating: number;
     avatar?: string; // optional photo URL or /public path
+    source?: {
+        name?: string;
+        url?: string;
+    };
 };
 
 
@@ -204,6 +208,8 @@ export default function Testimonials() {
                                             {t.tour && <span>— {t.tour}</span>}
                                         </div>
                                     </div>
+
+                                    {t.source && <span className="">— {t.source.name}</span>}
                                 </div>
                             </motion.div>
                         </AnimatePresence>
@@ -219,25 +225,51 @@ const testimonials: Testimonial[] = [
     {
         id: 1,
         headline: "Every game drive felt like it was planned just for us.",
-        body: "Our guide knew exactly where to find the animals and when to be there. We saw more in three days than we expected in a week.",
-        name: "Guest Name",
+        body: "I had an absolutely incredible experience with this travel tour company! From the very beginning, their team was professional, responsive, and genuinely passionate about creating unforgettable journeys. Every detail of the trip was thoughtfully planned, from the seamless transportation to the carefully selected accommodations and well-organized activities.",
+        name: "Ferdinand Muthui",
         tour: "Maasai Mara Classic Safari",
         rating: 5,
+        source:{
+            name: "Google",
+            url:"https://www.safaribookings.com/p7831"
+        }
     },
     {
         id: 2,
-        headline: "Seamless from the first message to the last sunset.",
-        body: "Transfers, lodges and activities all ran on time, and nothing felt rushed. We could just enjoy the trip.",
-        name: "Guest Name",
-        tour: "Diani Beach Escape",
+        headline: "Fruitfulness Travel delivers the absolute best service experience a tourist could wish for",
+        body: "I recently booked a week-long regional discovery tour with Fruitfulness Travel, and the experience was truly exceptional from start to finish. The communication through out the process was flawless and my initial enquiries were answered clearly and promptly. Their services are unmatched. Everything about the tour was seemlessly organized . About the tour itself , the experience was amazing , immersive and memorable ",
+        name: "Emmanuel Mulwa",
+        tour: "Lake Naivasha Day Trip",
         rating: 5,
+        source:{
+            name: "Safari bookings",
+            url:"https://www.safaribookings.com/p7831"
+        }
+
     },
     {
         id: 3,
-        headline: "The summit sunrise made every hard step worth it.",
-        body: "The team paced the climb perfectly and looked after us the whole way up. I'd do it again tomorrow.",
-        name: "Guest Name",
-        tour: "Mount Kenya Trek",
+        headline: "Very professional and willing to give it all..",
+        body: "The driver guide was on time and very helpfull for us to a ticket and did the best for us to have a good view of the animal.",
+        name: "Jonathan Muthama",
+        tour: "Nairobi National Park",
         rating: 5,
+        source:{
+            name: "Safari bookings",
+            url:"https://www.safaribookings.com/p7831"
+        }
     },
+    {
+        id: 4,
+        headline: "The services provided were top notch",
+        body: "They truly live up to their name by providing a fruitful and enriching tour. The team is knowledgeable, friendly, and clearly passionate about what they do. I’ll definitely be booking with them again.",
+        name: "Felix Oginga",
+        tour: "Amboseli National Park private safari",
+        rating: 5,
+        source:{
+            name: "Safari bookings",
+            url:"https://www.safaribookings.com/p7831"
+        }
+    },
+
 ];

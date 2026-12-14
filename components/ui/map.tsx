@@ -118,9 +118,7 @@ function createLazyComponent<T extends ComponentType<any>>(
         }
 
         return (
-            <Suspense>
                 <LazyComponent {...props} />
-            </Suspense>
         )
     }
 }
